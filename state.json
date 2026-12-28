@@ -1,20 +1,7 @@
 {
  "offset": 817177132,
  "seen": {},
- "pending": {
-  "cola-prova-de-vida-portugal": {
-   "caption": "Para a comunidade portuguesa.\n\nRecebe uma pensão da Segurança Social portuguesa e vive na Bélgica? A partir de 2027, quem recebe pensão e reside no estrangeiro tem de fazer a prova de vida todos os anos. Em 2026 só era obrigatória a partir dos 66 anos e 9 meses, e apenas em alguns países, entre eles a Bélgica.\n\nHá três formas de a fazer:\n1. Pela internet, no portal ou na app da Segurança Social, com reconhecimento facial\n2. Presencialmente, numa embaixada ou posto consular, junto do adido da Segurança Social, onde exista, ou num serviço de atendimento em Portugal\n3. Com um certificado de prova de vida, preenchido e assinado por uma entidade autorizada\n\nQuem não a fizer fica com o pagamento da pensão suspenso. Ainda não encontrámos as datas de 2027: confirme-as em seg-social.pt.\n\nLink na bio.\nFonte: Segurança Social. Consultado a 28 de dezembro de 2026.\n\nConta não oficial. Confirme sempre nos canais oficiais.",
-   "date": "2026-12-28",
-   "queue": true,
-   "publico": "pt",
-   "link": [
-    "Pensão portuguesa: prova de vida todos os anos a partir de 2027",
-    "https://www.seg-social.pt/storage1/files/Prova-de-Vida-Folheto-PT-OV47mRFybQ8CoYj9RrV7fg.pdf",
-    "Segurança Social (Portugal)"
-   ],
-   "creation_id": "18202691557401219"
-  }
- },
+ "pending": {},
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
@@ -22,7 +9,8 @@
   "cola-passaporte-brasileiro",
   "cola-cursos-de-integracao",
   "cola-vagas-cartao-de-cidadao",
-  "cola-prova-de-vida-inss"
+  "cola-prova-de-vida-inss",
+  "cola-prova-de-vida-portugal"
  ],
  "queue_done": [
   "cola-passagem-de-ano-stib",
@@ -30,7 +18,8 @@
   "cola-passaporte-brasileiro",
   "cola-cursos-de-integracao",
   "cola-vagas-cartao-de-cidadao",
-  "cola-prova-de-vida-inss"
+  "cola-prova-de-vida-inss",
+  "cola-prova-de-vida-portugal"
  ],
  "last": {},
  "stories": [
@@ -48,5 +37,5 @@
   "18115339853217640"
  ],
  "story_jobs": {},
- "queue_last": "2026-12-28T16:19:27+00:00"
+ "queue_last": "2026-12-28T16:23:00+00:00"
 }
