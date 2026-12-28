@@ -1,0 +1,15 @@
+name: Prueba de push
+on:
+  push:
+    branches: ["claude/**"]
+permissions:
+  contents: write
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: git pull --rebase && git push origin HEAD:refs/heads/claude/prueba-push && git push origin --delete claude/prueba-push
