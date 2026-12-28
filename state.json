@@ -10,12 +10,10 @@
   "cola-passagem-de-ano-stib"
  ],
  "last": {},
- "stories": [],
+ "stories": [
+  "18137600801307268",
+  "18163396744541109"
+ ],
  "queue_last": "2026-12-28T15:43:08+00:00",
- "story_jobs": {
-  "18137600801307268": {
-   "tries": 1,
-   "creation_id": "18202684369401219"
-  }
- }
+ "story_jobs": {}
 }
