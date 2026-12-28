@@ -7,6 +7,8 @@ Nombre de la cuenta, colores y logo. Se cambian en marca.json y en la carpeta ma
   marca/icono.svg     el icono de la página web
 
 color_casa es el fondo de los avisos de Portugal y Brasil, y color_belgica el de los belgas.
+Con "solo_cola" en true, el bot publica la cola de cola.json y lo que se le mande por Telegram, pero no
+propone avisos ni hace el resumen de noticias.
 Mientras "activo" sea false, el bot no lee fuentes, no escribe por Telegram y no publica.
 """
 import json, pathlib, sys
@@ -14,6 +16,7 @@ import json, pathlib, sys
 import requests
 
 CONFIG = json.loads(pathlib.Path("marca.json").read_text(encoding="utf-8"))
+SOLO_COLA = CONFIG.get("solo_cola", False)
 CUENTA = CONFIG["cuenta"] or "@(nome por decidir)"
 COLOR_CASA, COLOR_BELGICA = CONFIG["color_casa"], CONFIG["color_belgica"]
 

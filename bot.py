@@ -518,7 +518,9 @@ STORY_TEMPLATE = marca.poner("""<!doctype html><html lang="pt"><head><meta chars
 
 def story_text(caption):
     """Texto, fuente, detalle y color de la story, sacados del pie de foto. None si no lo ha escrito el bot."""
-    notice = link_from_caption(caption)
+    queued = next((x for x in read_queue_file().get("publicaciones", [])
+                   if x.get("enlace") and x["texto"].strip() == caption.strip()), None)
+    notice = (queued["titulo"], queued["enlace"], queued.get("fuente", "")) if queued else link_from_caption(caption)
     if notice:
         title, link, source = notice
         domain, color = origin(link)
@@ -1680,6 +1682,7 @@ def auto_publish(state, live, limit):
 # ---------------------------------------------------------------- cola de publicaciones
 # cola.json: {"activa": true, "publicaciones": [{"id", "titulo", "texto", "enlace", "fuente"}, ...]}
 # La imagen de cada una es images/<id>.jpg. "enlace" y "fuente" son opcionales.
+# Con "hasta": "2026-12-31", no se publica después de ese día.
 # "descartadas" lleva los identificadores de propuestas que no deben salir por su cuenta.
 def read_queue_file():
     return json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else {}
@@ -1688,7 +1691,9 @@ def read_queue_file():
 def load_queue(state):
     """Publicaciones que faltan, en orden, y si la cola está en marcha."""
     q = read_queue_file()
-    return [x for x in q.get("publicaciones", []) if x["id"] not in state["queue_done"]], q.get("activa", False)
+    today = datetime.now(TIMEZONE).date().isoformat()
+    return [x for x in q.get("publicaciones", [])
+            if x["id"] not in state["queue_done"] and today <= x.get("hasta", today)], q.get("activa", False)
 
 
 def in_queue(state, item):
@@ -1750,7 +1755,7 @@ def publish_queue(state):
 def digest(state):
     """Prepara el resumen del día, lo enseña en Telegram y lo publica a su hora si no se descarta."""
     cfg = resumen.config()
-    if not cfg.get("activo"):
+    if not cfg.get("activo") or marca.SOLO_COLA:
         return
     now = datetime.now(TIMEZONE)
     today, clock = now.date().isoformat(), f"{now:%H:%M}"
@@ -1833,7 +1838,7 @@ def main():
     read_all_updates(state)
     purge_pending(state)
     retry_tweets(state)
-    live = check_sources(state)
+    live = {} if marca.SOLO_COLA else check_sources(state)
     announce_pending(state)
     save_and_push(state, "fuentes revisadas")
     if not auto_publish(state, live, limit):   # si acaba de salir un aviso, la cola espera al próximo arranque
