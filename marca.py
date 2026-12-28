@@ -8,8 +8,8 @@ Nombre de la cuenta, colores y logo. Se cambian en marca.json y en la carpeta ma
 
 color_casa es el color de la web y del resumen de noticias. Los de cada público (color_pt, color_br, color_todos)
 los usa publico.py.
-Con "solo_cola" en true, el bot publica la cola de cola.json y lo que se le mande por Telegram, pero no
-propone avisos ni hace el resumen de noticias.
+Con "solo_cola" en true, el bot publica la cola de cola.json, el resumen de noticias y lo que se le mande por
+Telegram, pero no propone avisos. El resumen se apaga con "activo": false en resumen.json.
 Mientras "activo" sea false, el bot no lee fuentes, no escribe por Telegram y no publica.
 """
 import json, pathlib, sys

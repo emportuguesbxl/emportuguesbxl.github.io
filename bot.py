@@ -1713,9 +1713,9 @@ def publish_queue(state):
 def digest(state):
     """Prepara el resumen del día, lo enseña en Telegram y lo publica a su hora si no se descarta."""
     cfg = resumen.config()
-    if not cfg.get("activo") or marca.SOLO_COLA:
-        return
     now = datetime.now(TIMEZONE)
+    if not cfg.get("activo"):
+        return
     today, clock = now.date().isoformat(), f"{now:%H:%M}"
     pid = f"resumen-{today}"
     for old in [k for k, v in state["pending"].items() if "digest" in v and (k != pid or clock >= cfg["tope"])]:
