@@ -106,7 +106,9 @@ def score(item, cfg):
             points += int(weight)
         elif any(has(w, text) for w in words):
             points += int(weight) / 2
-    return points + (1 if points and item["local"] else 0)
+    if any(has(w, title) for w in cfg["sucesos"]):
+        points -= 2   # un accidente en el tren no es un aviso de transporte: va detrás de lo práctico
+    return max(points, 0) + (1 if points > 0 and item["local"] else 0)
 
 
 def same_story(a, b):
@@ -114,7 +116,10 @@ def same_story(a, b):
     x, y = ({w for w in re.findall(r"\w+", t.lower()) if len(w) > 3} for t in (a, b))
     common = len(x & y)
     share = common / min(len(x), len(y)) if x and y else 0
-    return share >= 0.5 or common >= 3 and share >= 0.4 or common >= 5 and share >= 0.3
+    if share >= 0.5 or common >= 3 and share >= 0.4 or common >= 5 and share >= 0.3:
+        return True
+    x, y = topic(a), topic(b)   # el mismo hecho contado con otras palabras
+    return len(x & y) >= 3 and len(x & y) / min(len(x), len(y)) >= 0.35
 
 
 def topic(text):
