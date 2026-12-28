@@ -1,7 +1,20 @@
 {
  "offset": 817177132,
  "seen": {},
- "pending": {},
+ "pending": {
+  "cola-prova-de-vida-inss": {
+   "caption": "Para a comunidade brasileira.\n\nVocê recebe aposentadoria ou pensão do INSS e mora na Bélgica? A prova de vida é feita uma vez por ano, no mês do seu aniversário. Quem não faz pode ter o benefício suspenso.\n\nUm dos caminhos é o atestado de vida do Consulado-Geral do Brasil em Bruxelas:\n1. Faça o pedido e o agendamento no e-Consular\n2. Leve um documento brasileiro original, válido e com foto, e o número do CPF\n3. Pague 5 euros no Consulado, com cartão de débito ou crédito. Não aceitam dinheiro\n\nQuem envia o atestado ao INSS é você, não o Consulado. Dá para enviar pelo Meu INSS. O documento vale 90 dias.\n\nLink na bio.\nRegras do INSS: https://www.gov.br/inss/pt-br/direitos-e-deveres/acordos-internacionais/comprovacao-de-vida-para-beneficiarios-que-moram-no-exterior\nFontes: INSS e Consulado-Geral do Brasil em Bruxelas. Consultado em 28 de dezembro de 2026.\n\nConta não oficial. Confirme sempre nos canais oficiais.",
+   "date": "2026-12-28",
+   "queue": true,
+   "publico": "br",
+   "link": [
+    "INSS: prova de vida uma vez por ano para quem mora no exterior",
+    "https://www.gov.br/mre/pt-br/consulado-bruxelas/atestados-certificados-e-declaracoes/atestado-de-vida",
+    "Consulado-Geral do Brasil em Bruxelas"
+   ],
+   "creation_id": "18202690372401219"
+  }
+ },
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
