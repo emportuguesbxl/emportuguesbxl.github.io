@@ -1,7 +1,20 @@
 {
  "offset": 817177132,
  "seen": {},
- "pending": {},
+ "pending": {
+  "cola-vagas-cartao-de-cidadao": {
+   "caption": "Para a comunidade portuguesa.\n\nA Secção Consular da Embaixada de Portugal em Bruxelas já tem vagas de agendamento para Cartão de Cidadão e Passaporte em janeiro, fevereiro e março de 2027.\n\nAs vagas passam a abrir por trimestre, no primeiro dia útil do mês anterior ao início de cada um.\n\nLink na bio.\nAviso da Embaixada: https://bruxelas.embaixadaportugal.mne.gov.pt/pt/a-embaixada/noticias/abertura-de-vagas-para-o-1-trimestre-de-2027\nFonte: Embaixada de Portugal em Bruxelas, 2 de dezembro de 2026.\n\nConta não oficial. Confirme sempre nos canais oficiais.",
+   "date": "2026-12-28",
+   "queue": true,
+   "publico": "pt",
+   "link": [
+    "Cartão de Cidadão e Passaporte: vagas para o 1.º trimestre de 2027",
+    "https://agendamentos.mne.gov.pt/pt/login",
+    "Embaixada de Portugal em Bruxelas"
+   ],
+   "creation_id": "18202689535401219"
+  }
+ },
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
