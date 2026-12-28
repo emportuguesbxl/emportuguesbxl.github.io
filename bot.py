@@ -32,7 +32,7 @@ import traductor
 TG_TOKEN = os.environ["TG_TOKEN"]
 ALLOWED_CHAT = str(os.environ["TG_CHAT_ID"])    # solo acepta mensajes tuyos
 IG_TOKEN = os.environ["IG_TOKEN"]
-IG_USER = os.environ["IG_USER_ID"]
+IG_USER = ""                                    # lo pone main(), a partir de la clave
 REPO = os.environ["GITHUB_REPOSITORY"]          # lo pone GitHub: usuario/repo
 IG_API = "https://graph.instagram.com/v22.0"    # sube la versión si Meta la retira
 
@@ -1824,7 +1824,9 @@ def save_and_push(state, message):
 def main():
     """Atiende Telegram, revisa las fuentes, publica lo que ha cumplido el plazo y sigue escuchando
     unos minutos. Si hay actividad, alarga la escucha para que los botones respondan al momento."""
+    global IG_USER
     marca.comprobar()
+    IG_USER = marca.usuario_instagram(IG_TOKEN)
     limit = time.time() + MAX_MINUTES * 60
     state = load_state()
     share_stories(state)

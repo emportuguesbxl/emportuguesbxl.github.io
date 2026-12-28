@@ -5,7 +5,7 @@ No publica, no escribe por Telegram y no guarda el estado. Una fuente que falla 
 import os, pathlib, sys
 from datetime import datetime
 
-for name in ("TG_TOKEN", "TG_CHAT_ID", "IG_TOKEN", "IG_USER_ID"):   # bot.py los pide al cargarse. Aquí no se usan
+for name in ("TG_TOKEN", "TG_CHAT_ID", "IG_TOKEN"):   # bot.py los pide al cargarse. Aquí no se usan
     os.environ[name] = "muestra"
 os.environ.setdefault("GITHUB_REPOSITORY", "cuenta/repositorio")
 

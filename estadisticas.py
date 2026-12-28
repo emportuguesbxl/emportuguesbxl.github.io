@@ -19,7 +19,7 @@ import marca
 
 IG = "https://graph.instagram.com/v22.0"
 TOKEN = os.environ.get("IG_TOKEN", "").strip()
-USER = os.environ.get("IG_USER_ID", "").strip()
+USER = ""   # lo pone main(), a partir de la clave
 ZONA = ZoneInfo("Europe/Brussels")
 MESES = ("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre").split()
 FORMATOS = {"POST": "publicaciones", "FEED": "publicaciones", "CAROUSEL_CONTAINER": "publicaciones",
@@ -242,10 +242,16 @@ def comprobar(ahora):
 
 
 def main():
+    global USER
     ahora = datetime.now(ZONA)
     if "--comprobar" in sys.argv:
+        USER = marca.usuario_instagram(TOKEN)
         return comprobar(ahora)
     try:
+        try:
+            USER = marca.usuario_instagram(TOKEN)
+        except RuntimeError as e:
+            raise Fallo(str(e)) from None
         guardado = os.environ.get("IG_SEGUIDORES", "")
         texto, seguidores = resumen(ahora, guardado)
         telegram(texto)

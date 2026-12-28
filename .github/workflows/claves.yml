@@ -1,0 +1,28 @@
+name: Comprobar claves
+
+# Dice en el registro qué claves faltan o fallan, sin enseñarlas. No publica nada.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  claves:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests && python claves.py
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          DEEPL_KEY: ${{ secrets.DEEPL_KEY }}
+          GH_TOKEN: ${{ secrets.CLAVE_SECRETOS }}
+          GH_REPO: ${{ github.repository }}

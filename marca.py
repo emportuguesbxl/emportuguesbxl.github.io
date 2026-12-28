@@ -11,6 +11,8 @@ Mientras "activo" sea false, el bot no lee fuentes, no escribe por Telegram y no
 """
 import json, pathlib, sys
 
+import requests
+
 CONFIG = json.loads(pathlib.Path("marca.json").read_text(encoding="utf-8"))
 CUENTA = CONFIG["cuenta"] or "@(nome por decidir)"
 COLOR_CASA, COLOR_BELGICA = CONFIG["color_casa"], CONFIG["color_belgica"]
@@ -31,3 +33,19 @@ def comprobar():
     """Para el bot si la cuenta no está lista."""
     if not CONFIG["activo"] or not CONFIG["cuenta"]:
         sys.exit('La cuenta no está en marcha: falta "cuenta" o "activo" en marca.json.')
+
+
+def usuario_instagram(token):
+    """Identificador de la cuenta a la que pertenece la clave. Se para si es de otra, para no publicar donde no toca.
+    El error nunca lleva la clave: el registro es público."""
+    try:
+        r = requests.get("https://graph.instagram.com/v22.0/me",
+                         params={"fields": "user_id,username", "access_token": token}, timeout=30).json()
+    except (requests.RequestException, ValueError) as e:
+        raise RuntimeError(f"no se pudo hablar con Instagram ({type(e).__name__})") from None
+    if "error" in r:
+        raise RuntimeError(f"Instagram no acepta la clave, código {r['error'].get('code')}")
+    me = r["data"][0] if r.get("data") else r
+    if "@" + str(me.get("username", "")).lower() != CUENTA.lower():
+        raise RuntimeError(f"la clave no es de {CUENTA}, es de otra cuenta de Instagram")
+    return str(me["user_id"])

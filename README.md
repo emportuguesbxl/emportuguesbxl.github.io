@@ -18,7 +18,7 @@ El nombre y los colores están en `marca.json`. El logo está en la carpeta `mar
 
 ## Ponerlo en marcha
 
-1. Crear los secretos `TG_TOKEN`, `TG_CHAT_ID`, `IG_TOKEN`, `IG_USER_ID` y `DEEPL_KEY`. El bot de Telegram tiene que ser nuevo: dos programas no pueden leer el mismo.
+1. Crear los secretos `TG_TOKEN`, `TG_CHAT_ID`, `IG_TOKEN` y `DEEPL_KEY`. El bot de Telegram tiene que ser nuevo: dos programas no pueden leer el mismo. `claves.yml` dice cuáles faltan o fallan.
 2. Activar GitHub Pages desde la rama `main`.
 3. Crear el entorno `espera` con un temporizador de 20 minutos (Settings > Environments). Marca el ritmo del bot en `reloj.yml`.
 4. Crear el secreto `CLAVE_SECRETOS`, una clave de GitHub limitada a este repositorio con el permiso Secrets de lectura y escritura. La usa `renovar-token.yml` para renovar `IG_TOKEN` cada lunes.
