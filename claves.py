@@ -3,12 +3,13 @@
 El registro es público: aquí no se imprime ninguna clave, ningún identificador ni ninguna respuesta.
 Si falta TG_CHAT_ID, el bot le dice a quien le haya escrito cuál es el suyo, por Telegram.
 """
-import os, subprocess, sys
+import os, subprocess, sys, time
 
 import requests
 
 import marca
 
+WAIT_MINUTES = 25
 env = lambda name: os.environ.get(name, "").strip()
 
 
@@ -28,8 +29,10 @@ def check_chat():
     if env("TG_CHAT_ID"):
         telegram("sendMessage", chat_id=env("TG_CHAT_ID"), text="Prueba del bot en portugués: este chat funciona.")
         return "bien, hay un mensaje de prueba en Telegram"
-    chats = {u["message"]["chat"]["id"] for u in telegram("getUpdates", timeout=0)
-             if u.get("message", {}).get("chat", {}).get("type") == "private"}
+    chats, end = set(), time.time() + WAIT_MINUTES * 60
+    while not chats and time.time() < end:   # espera a que alguien escriba al bot
+        chats = {u["message"]["chat"]["id"] for u in telegram("getUpdates", timeout=20)
+                 if u.get("message", {}).get("chat", {}).get("type") == "private"}
     for chat in chats:
         telegram("sendMessage", chat_id=chat, text="Este es tu número. Guárdalo en GitHub con el nombre TG_CHAT_ID:")
         telegram("sendMessage", chat_id=chat, text=str(chat))
@@ -57,8 +60,8 @@ def check_github():
     return "bien"
 
 
-CHECKS = [("TG_TOKEN", check_telegram), ("TG_CHAT_ID", check_chat), ("IG_TOKEN", check_instagram),
-          ("DEEPL_KEY", check_deepl), ("GH_TOKEN", check_github)]
+CHECKS = [("TG_TOKEN", check_telegram), ("IG_TOKEN", check_instagram), ("DEEPL_KEY", check_deepl),
+          ("GH_TOKEN", check_github), ("TG_CHAT_ID", check_chat)]   # la última puede tardar
 failed = False
 for name, check in CHECKS:
     shown = "CLAVE_SECRETOS" if name == "GH_TOKEN" else name
