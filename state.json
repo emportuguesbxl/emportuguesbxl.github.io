@@ -1,31 +1,21 @@
 {
  "offset": 817177132,
  "seen": {},
- "pending": {
-  "cola-passagem-de-ano-stib-2": {
-   "caption": "Para quem fala português.\n\nPassagem de ano em Bruxelas. A 31 de dezembro, o metro, os elétricos (bondes), o Noctis e as linhas B45, 49, 54, 59, 65 e 87 circulam até mais tarde.\n\nInformações em stib.brussels ou na app da STIB.\n\nLink na bio.\nFonte: STIB, transportes de Bruxelas. Traduzido do francês.\n\nConta não oficial. Confirme sempre nos canais oficiais.",
-   "date": "2026-12-28",
-   "queue": true,
-   "publico": "todos",
-   "link": [
-    "Passagem de ano: a STIB circula até mais tarde a 31 de dezembro",
-    "https://www.stib.brussels",
-    "STIB, transportes de Bruxelas"
-   ],
-   "creation_id": "18202687582401219"
-  }
- },
+ "pending": {},
  "titles": {},
  "published": [
-  "cola-passagem-de-ano-stib"
+  "cola-passagem-de-ano-stib",
+  "cola-passagem-de-ano-stib-2"
  ],
  "queue_done": [
-  "cola-passagem-de-ano-stib"
+  "cola-passagem-de-ano-stib",
+  "cola-passagem-de-ano-stib-2"
  ],
  "last": {},
  "stories": [
   "18137600801307268",
   "18163396744541109"
  ],
- "story_jobs": {}
+ "story_jobs": {},
+ "queue_last": "2026-12-28T16:03:30+00:00"
 }
