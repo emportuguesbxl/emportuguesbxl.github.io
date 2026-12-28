@@ -28,7 +28,7 @@ MONTHS = ("janeiro fevereiro março abril maio junho julho agosto setembro outub
 CAPTION_START = "Notícias de hoje em Bruxelas e na Bélgica, "   # bot.py reconoce así los resúmenes
 MAX_PHRASE = 200      # una primera frase más larga no se pone: cortarla podría cambiar lo que dice
 
-CARD_PHRASE = 100     # en la tarjeta solo caben frases cortas; las demás van en el texto de la publicación
+CARD_PHRASE = 130     # en la tarjeta solo caben frases cortas; las demás van en el texto de la publicación
 
 
 def config():
