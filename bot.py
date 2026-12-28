@@ -1626,6 +1626,7 @@ def auto_publish(state, live, limit):
 # ---------------------------------------------------------------- cola de publicaciones
 # cola.json: {"activa": true, "publicaciones": [{"id", "publico", "titulo", "texto", "enlace", "fuente"}, ...]}
 # La imagen de cada una es images/<id>.jpg. "enlace" y "fuente" son opcionales.
+# Con "minutos": 3 al lado de "activa", salen seguidas, con esos minutos entre una y otra.
 # Con "hasta": "2026-12-31", no se publica después de ese día.
 # "descartadas" lleva los identificadores de propuestas que no deben salir por su cuenta.
 def read_queue_file():
@@ -1646,15 +1647,27 @@ def in_queue(state, item):
     return "queue" in item or "digest" in item or bool(link) and link in [x.get("enlace") for x in load_queue(state)[0]]
 
 
+def queue_gap():
+    """Tiempo entre dos publicaciones: QUEUE_HOURS o, si cola.json trae "minutos", esos minutos."""
+    minutes = read_queue_file().get("minutos")
+    return timedelta(minutes=minutes) if minutes else timedelta(hours=QUEUE_HOURS)
+
+
+def queue_running(state):
+    """True si la cola va seguida, con pocos minutos entre una y otra, y le queda algo por publicar."""
+    left, active = load_queue(state)
+    return bool(active and left and left[0]["id"] not in FAILED_NOW and not is_quiet() and queue_gap() < timedelta(hours=1))
+
+
 def publish_queue(state):
-    """Publica la siguiente de la cola si han pasado QUEUE_HOURS desde la anterior."""
+    """Publica la siguiente de la cola si ya ha pasado el tiempo entre una y otra."""
     left, active = load_queue(state)
     last = state.get("queue_last")
     if not active or not left or left[0]["id"] in FAILED_NOW or is_quiet():
         return
     if "stories" not in state:   # sin el repaso inicial de share_stories, esta se quedaría sin story
         return
-    if last and datetime.now(timezone.utc) < datetime.fromisoformat(last) + timedelta(hours=QUEUE_HOURS):
+    if last and datetime.now(timezone.utc) < datetime.fromisoformat(last) + queue_gap():
         return
     entry = left[0]
     pid = entry["id"]
@@ -1688,7 +1701,7 @@ def publish_queue(state):
             drop_pending(state, old)   # la propuesta que esperaba en Telegram ya no hace falta
         result = f"Cola: «{entry['titulo']}». {result}"
         if len(left) > 1:
-            following = after_quiet(now + timedelta(hours=QUEUE_HOURS)).astimezone(TIMEZONE)
+            following = after_quiet(now + queue_gap()).astimezone(TIMEZONE)
             result += f"\nQuedan {len(left) - 1}. La siguiente es «{left[1]['titulo']}», el {following.day}/{following.month} a partir de las {following:%H:%M}."
         else:
             result += "\nEra la última de la cola."
@@ -1804,6 +1817,9 @@ def main():
             save_and_push(state, "mensajes de Telegram procesados")
             end = max(end, time.time() + ACTIVE_MINUTES * 60)
         share_stories(state)
+        if queue_running(state):   # cola seguida: no hace falta esperar al siguiente arranque
+            publish_queue(state)
+            end = max(end, time.time() + 60)
     auto_publish(state, live, limit)   # lo que haya cumplido el plazo mientras escuchaba
     digest(state)
     while time.time() < limit and share_stories(state):   # si quedan stories, salen en el siguiente arranque
