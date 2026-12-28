@@ -222,14 +222,20 @@ def save_links(links):
     LINKS.write_text(json.dumps(links[:MAX_LINKS], ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def add_link(title, url, source="", origin=""):
-    """Pone un enlace el primero en la página de la bio. Si la dirección ya estaba, la sustituye.
-    origin ("pt" o "be") fija el color cuando la dirección no dice de qué país es la fuente."""
+def link_title(title):
+    """El título tal como se guarda en la página de la bio, con 120 caracteres como mucho."""
     title = " ".join(title.split())
     if len(title) > 120:
         title = title[:120].rsplit(" ", 1)[0].rstrip(" ,;:…")
         if not title.endswith((".", "!", "?")):   # si el corte cae al final de una frase, no lleva puntos suspensivos
             title += "…"
+    return title
+
+
+def add_link(title, url, source="", origin=""):
+    """Pone un enlace el primero en la página de la bio. Si la dirección ya estaba, la sustituye.
+    origin ("pt" o "be") fija el color cuando la dirección no dice de qué país es la fuente."""
+    title = link_title(title)
     links = [x for x in load_links() if x["url"] != url]
     entry = {"title": title, "url": url, "source": source, "date": datetime.now().strftime("%Y-%m-%d")}
     if origin:
@@ -248,9 +254,15 @@ def save_news(item):
 
 
 def link_from_caption(caption):
-    """Título, enlace y fuente de un aviso del bot, sacados del pie de foto. None si no es un aviso."""
-    m = re.search(r"Também pode copiá-lo daqui: (\S+)\nFonte: (.+)", caption)
-    return (caption.split("\n")[0], m.group(1), m.group(2)) if m else None
+    """Título, enlace y fuente de un aviso del bot. None si no es un aviso.
+    El pie de foto no lleva la dirección: se busca por título y fuente en los enlaces de la bio."""
+    m = re.search(r"\n\nLink na bio\.\nFonte: (.+)", caption)
+    if not m:
+        return None
+    title, source = caption.split("\n")[0], m.group(1)
+    url = next((x["url"] for x in load_links()
+                if x["title"] == link_title(title) and x["source"] == source), None)
+    return (title, url, source) if url else None
 
 
 def clean_url(url):
@@ -1409,7 +1421,7 @@ def propose(src, item, state):
             drop_pending(state, old)
     render_card(src["name"], title, jpg, summary, link)
     body = f"\n\n{summary}" if summary else ""
-    caption = f"{title}{body}{original}\n\nLink na bio. Também pode copiá-lo daqui: {link}\nFonte: {src['name']}" + DISCLAIMER
+    caption = f"{title}{body}{original}\n\nLink na bio.\nFonte: {src['name']}" + DISCLAIMER
     new = {"caption": caption, "link": [title, link, src["name"]], "date": date.today().isoformat(),
            "src": src["id"], "key": item["link"]}
     if is_urgent(src, item["title"]):
