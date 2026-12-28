@@ -1,15 +1,7 @@
 {
  "offset": 817177132,
  "seen": {},
- "pending": {
-  "cola-fontes": {
-   "caption": "De onde vem o que publicamos. Em cada publicação indicamos a fonte original e deixamos o link na bio.\n\nConta não oficial. Confirme sempre nos canais oficiais.",
-   "date": "2026-12-28",
-   "queue": true,
-   "publico": "todos",
-   "creation_id": "18202693207401219"
-  }
- },
+ "pending": {},
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
@@ -19,7 +11,8 @@
   "cola-vagas-cartao-de-cidadao",
   "cola-prova-de-vida-inss",
   "cola-prova-de-vida-portugal",
-  "cola-antes-de-mais-nada"
+  "cola-antes-de-mais-nada",
+  "cola-fontes"
  ],
  "queue_done": [
   "cola-passagem-de-ano-stib",
@@ -29,7 +22,8 @@
   "cola-vagas-cartao-de-cidadao",
   "cola-prova-de-vida-inss",
   "cola-prova-de-vida-portugal",
-  "cola-antes-de-mais-nada"
+  "cola-antes-de-mais-nada",
+  "cola-fontes"
  ],
  "last": {},
  "stories": [
@@ -51,5 +45,5 @@
   "18081372371757760"
  ],
  "story_jobs": {},
- "queue_last": "2026-12-28T16:26:28+00:00"
+ "queue_last": "2026-12-28T16:29:59+00:00"
 }
