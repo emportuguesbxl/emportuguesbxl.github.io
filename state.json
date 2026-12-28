@@ -1,28 +1,17 @@
 {
  "offset": 817177132,
  "seen": {},
- "pending": {
-  "cola-passaporte-brasileiro": {
-   "caption": "Para a comunidade brasileira.\n\nPassaporte brasileiro em Bruxelas, para maiores de 18 anos. Dá para renovar a qualquer momento, sem esperar o anterior vencer.\n\n1. Preencha o formulário de pedido em https://formulario-mre.serpro.gov.br e imprima o recibo (RER)\n2. Envie a solicitação pelo e-Consular: https://ec-bruxelas.itamaraty.gov.br/login\n3. Espere a aprovação. O e-mail com os horários só chega depois dela\n4. No dia, leve os documentos originais, o RER e uma foto recente. Não dá para tirar foto no Consulado\n5. Pague 60 euros com cartão. Não aceitam dinheiro\n\nTambém pedem certidão brasileira, passaporte anterior, documento de identificação e quitação eleitoral, obrigatória dos 18 aos 70 anos. Homens de 18 a 45 anos precisam do certificado militar.\n\nFica pronto em 10 dias úteis para quem mora na Bélgica ou em Luxemburgo.\n\nLink na bio.\nFonte: Consulado-Geral do Brasil em Bruxelas. Consultado em 28 de dezembro de 2026.\n\nConta não oficial. Confirme sempre nos canais oficiais.",
-   "date": "2026-12-28",
-   "queue": true,
-   "publico": "br",
-   "link": [
-    "Passaporte brasileiro, para maiores de 18 anos",
-    "https://www.gov.br/mre/pt-br/consulado-bruxelas/passaportes/passaporte-para-maior-de-18-anos",
-    "Consulado-Geral do Brasil em Bruxelas"
-   ],
-   "creation_id": "18202688305401219"
-  }
- },
+ "pending": {},
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
-  "cola-passagem-de-ano-stib-2"
+  "cola-passagem-de-ano-stib-2",
+  "cola-passaporte-brasileiro"
  ],
  "queue_done": [
   "cola-passagem-de-ano-stib",
-  "cola-passagem-de-ano-stib-2"
+  "cola-passagem-de-ano-stib-2",
+  "cola-passaporte-brasileiro"
  ],
  "last": {},
  "stories": [
@@ -32,5 +21,5 @@
   "18065203067805799"
  ],
  "story_jobs": {},
- "queue_last": "2026-12-28T16:03:30+00:00"
+ "queue_last": "2026-12-28T16:08:33+00:00"
 }
