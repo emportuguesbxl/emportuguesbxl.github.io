@@ -1,7 +1,15 @@
 {
  "offset": 817177132,
  "seen": {},
- "pending": {},
+ "pending": {
+  "cola-antes-de-mais-nada": {
+   "caption": "Antes de mais nada: esta conta não é oficial. Não temos relação com as embaixadas, com os consulados nem com as outras instituições que citamos.\n\nDivulgamos o que elas publicam e citamos sempre a fonte. A informação pode mudar depois de publicada, por isso confirme nos canais oficiais antes de tratar de documentos. Os links estão na bio.",
+   "date": "2026-12-28",
+   "queue": true,
+   "publico": "todos",
+   "creation_id": "18202692421401219"
+  }
+ },
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
