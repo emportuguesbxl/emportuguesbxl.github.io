@@ -311,7 +311,8 @@ TWEET_CSS = """.t { font-weight: 700; font-stretch: 80%; letter-spacing: -.006em
 .t:empty, .n:empty { display: none; }
 .w { flex: 1 1 0; display: flex; flex-direction: column; gap: 36px; } .w:not(:has(.m)) { flex: none; }
 .m { flex: 1 1 0; min-height: 300px; object-fit: contain; object-position: left top; display: block; }
-.side { flex-direction: row; } .side .t { flex: 1 1 0 !important; min-width: 0; } .side .m { flex: none; width: 440px; min-height: 0; max-height: 100%; }"""
+.side { position: relative; padding-right: 476px; }
+.side .m { position: absolute; right: 0; top: 0; width: 440px; height: 100%; min-height: 0; object-position: right top; }"""
 MONTHS = resumen.MONTHS
 
 # Pone el titular al tamaño más grande que cabe en la tarjeta, entre los dos límites
