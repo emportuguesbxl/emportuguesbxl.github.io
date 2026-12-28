@@ -1,7 +1,15 @@
 {
  "offset": 817177132,
  "seen": {},
- "pending": {},
+ "pending": {
+  "cola-fontes": {
+   "caption": "De onde vem o que publicamos. Em cada publicação indicamos a fonte original e deixamos o link na bio.\n\nConta não oficial. Confirme sempre nos canais oficiais.",
+   "date": "2026-12-28",
+   "queue": true,
+   "publico": "todos",
+   "creation_id": "18202693207401219"
+  }
+ },
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
