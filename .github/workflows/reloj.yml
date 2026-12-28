@@ -22,7 +22,7 @@ jobs:
     outputs:
       activo: ${{ steps.marca.outputs.activo }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false

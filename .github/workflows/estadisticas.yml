@@ -30,7 +30,7 @@ jobs:
     outputs:
       activo: ${{ steps.marca.outputs.activo }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           persist-credentials: false
@@ -52,11 +52,11 @@ jobs:
           hechos=$(gh api "repos/$GH_REPO/actions/workflows/estadisticas.yml/runs?status=completed&per_page=100&created=>=$(date -u +%F)" \
             --jq '[.workflow_runs[] | select(.display_title == "Resumen del domingo") | select(.conclusion == "success" or .conclusion == "failure")] | length')
           echo "hechos=$hechos" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.hoy.outputs.hechos == '' || steps.hoy.outputs.hechos == '0'
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.hoy.outputs.hechos == '' || steps.hoy.outputs.hechos == '0'
         with:
           python-version: "3.12"
