@@ -28,7 +28,7 @@ MONTHS = ("janeiro fevereiro março abril maio junho julho agosto setembro outub
 CAPTION_START = "Notícias de hoje em Bruxelas e na Bélgica, "   # bot.py reconoce así los resúmenes
 MAX_PHRASE = 200      # una primera frase más larga no se pone: cortarla podría cambiar lo que dice
 
-CARD_PHRASE = 110     # en la tarjeta solo caben frases cortas; las demás van en el texto de la publicación
+CARD_PHRASE = 100     # en la tarjeta solo caben frases cortas; las demás van en el texto de la publicación
 
 
 def config():
@@ -95,6 +95,8 @@ def score(item, cfg):
     title, text = item["title"].lower(), f"{item['title']} {item['phrase']}".lower()
     if any(has(w, text) for w in cfg["fuera"]):
         return 0
+    if any(has(w, text) for w in cfg["sucesos"] + cfg["delitos"]) and any(has(w, text) for w in cfg["origen"]):
+        return 0   # un suceso contado por el origen o la religión de alguien no se difunde
     useful = cfg["temas"]["4"] + cfg["temas"]["2"]   # transporte, huelgas, avisos y Bruselas
     if any(has(w, text) for w in cfg["sucesos"]) and not item["local"] and not any(has(w, text) for w in useful):
         return 0   # un suceso de otra ciudad no interesa en Bruselas
@@ -112,7 +114,7 @@ def same_story(a, b):
     x, y = ({w for w in re.findall(r"\w+", t.lower()) if len(w) > 3} for t in (a, b))
     common = len(x & y)
     share = common / min(len(x), len(y)) if x and y else 0
-    return share >= 0.5 or common >= 3 and share >= 0.4
+    return share >= 0.5 or common >= 3 and share >= 0.4 or common >= 5 and share >= 0.3
 
 
 def topic(text):
@@ -168,7 +170,7 @@ def choose(cfg, today):
         if not item["pt"] or any(same_story(item["pt"], c["pt"]) for c in chosen):
             continue
         if already_told(item, past, cfg):
-            print(f"[resumen] ya salió otro día: {item['es']}")
+            print(f"[resumen] ya salió otro día: {item['pt']}")
             continue
         item["phrase"] = item["phrase"] or page_phrase(item["link"])
         item["phrase_pt"] = deepl(item["phrase"], item["lang"]) if item["phrase"] else ""
@@ -200,11 +202,11 @@ def caption(items, day):
 CARD = marca.poner("""<!doctype html><html lang="pt"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <style>* { margin: 0; box-sizing: border-box; } .c { font-weight: 800; font-stretch: 78%; letter-spacing: -0.012em; }
-.l { flex: 1; min-height: 0; overflow: hidden; padding: 44px 80px 0; display: flex; flex-direction: column; justify-content: space-evenly; font-size: 40px; }
-.n h2 { font-size: 1em; line-height: 1.08; } .n p { font-size: .66em; line-height: 1.3; margin-top: .3em; font-weight: 500; } .n b { color: __HOME__; white-space: nowrap; }</style></head><body>
+.l { flex: 1; min-height: 0; overflow: hidden; padding: 44px 80px 0; display: flex; flex-direction: column; justify-content: space-evenly; gap: 34px; font-size: 40px; }
+.n h2 { font-size: 1em; line-height: 1.08; } .n p { font-size: .66em; line-height: 1.3; margin-top: .3em; font-weight: 500; } .n b { color: #4A5669; white-space: nowrap; }</style></head><body>
 <div style="width: 1080px; height: 1350px; background: #FFFFFF; color: __INK__; font-family: Archivo, 'DejaVu Sans', sans-serif; display: flex; flex-direction: column">
-<div style="flex: none; height: 300px; background: __HOME__; color: #FFFFFF; padding: 0 80px; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px">
-<div style="align-self: center"><h1 class="c" style="font-size: 98px; line-height: 1; white-space: nowrap">Notícias de hoje</h1>
+<div style="flex: none; height: 300px; background: __LIGHT__; color: __INK__; padding: 0 80px; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px">
+<div style="align-self: center"><div style="width: 180px; height: 16px; border-radius: 99px; margin-bottom: 22px; background: linear-gradient(90deg, __PT__ 0 34%, __BR__ 34% 67%, __ALL__ 67%)"></div><h1 class="c" style="font-size: 98px; line-height: 1; white-space: nowrap">Notícias de hoje</h1>
 <p style="font-size: 31px; font-weight: 600; margin-top: 12px; white-space: nowrap">Bruxelas e Bélgica, __DAY__</p></div>
 <div style="flex: none; width: 240px; height: 141px">__BIRDS__</div></div>
 <div class="l">__ITEMS__</div>

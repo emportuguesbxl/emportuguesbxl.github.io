@@ -443,11 +443,11 @@ STORY_TEMPLATE = marca.poner("""<!doctype html><html lang="pt"><head><meta chars
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <style>body, p { margin: 0; }</style></head><body>
 <div style="position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FFFFFF; font-family: Archivo, 'DejaVu Sans', sans-serif">
-<div style="position: absolute; left: 0; top: 0; width: 1080px; height: 420px; background: __HOME__"></div>
+<div style="position: absolute; left: 0; top: 0; width: 1080px; height: 420px; background: __LIGHT__"></div>
 <div style="position: absolute; left: 400px; top: 256px; width: 280px; height: 164px">__BIRDS__</div>
 <div style="position: absolute; left: 80px; right: 80px; top: 460px; bottom: 340px; display: flex; flex-direction: column; align-items: center; justify-content: space-between">
 <img src="__IMG__" alt="" style="display: block; max-width: 920px; max-height: 950px">
-<p style="align-self: stretch; box-sizing: border-box; background: __HOME__; color: #FFFFFF; text-align: center; font-size: 76px; font-weight: 800; font-stretch: 78%; letter-spacing: -0.012em; line-height: 1; padding: 26px 34px 30px">__TEXT__</p>
+<p style="align-self: stretch; box-sizing: border-box; background: __INK__; color: #FFFFFF; text-align: center; font-size: 76px; font-weight: 800; font-stretch: 78%; letter-spacing: -0.012em; line-height: 1; padding: 26px 34px 30px">__TEXT__</p>
 </div>
 </div>
 </body></html>""")

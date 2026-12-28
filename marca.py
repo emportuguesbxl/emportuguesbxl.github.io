@@ -28,7 +28,8 @@ def poner(plantilla):
                          "__BIRDS__": pathlib.Path("marca/aves.svg").read_text(encoding="utf-8"),
                          "__LETTERS__": pathlib.Path("marca/letras.svg").read_text(encoding="utf-8"),
                          "__ACCOUNT__": CUENTA, "__HOME__": COLOR_CASA,
-                         "__INK__": CONFIG["color_tinta"]}.items():
+                         "__INK__": CONFIG["color_tinta"], "__LIGHT__": CONFIG["color_claro"],
+                         "__PT__": CONFIG["color_pt"], "__BR__": CONFIG["color_br"], "__ALL__": CONFIG["color_todos"]}.items():
         plantilla = plantilla.replace(marca, valor)
     return plantilla
 

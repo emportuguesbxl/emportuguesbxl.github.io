@@ -33,6 +33,9 @@ bot.send_proposal = keep
 def show(pid, item):
     """Guarda el texto y la story de una propuesta y los enseña en el registro."""
     (OUT / f"{pid}.txt").write_text(item["caption"], encoding="utf-8")
+    if item.get("link"):   # al publicar, el bot guarda el enlace y la story lo lee de ahí
+        title, url, source = item["link"][:3]
+        bot.load_links = lambda: [{"title": bot.link_title(title), "url": url, "source": source}]
     bot.render_story({"caption": item["caption"]}, OUT / f"{pid}-story.jpg")
     print(f"----- {pid}\n{item['caption']}\n", flush=True)
 

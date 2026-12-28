@@ -3,7 +3,7 @@ A quién va dirigido cada aviso y cómo se ve: una franja clara con las palabras
 
   pt      gallo y rojo, comunidad portuguesa
   br      tucán y verde, comunidad brasileña
-  todos   las dos aves y naranja
+  todos   las dos aves y naranja, quien habla portugués, sea de donde sea
 
 El valor va en "publico", en sources.json, cola.json y enlaces.json. Los colores se cambian en marca.json.
 """
@@ -12,7 +12,7 @@ import pathlib
 import marca
 
 ETIQUETA = {"pt": "Para a comunidade portuguesa", "br": "Para a comunidade brasileira",
-            "todos": "Para as duas comunidades"}
+            "todos": "Para quem fala português"}
 AVES = pathlib.Path("marca/aves.svg").read_text(encoding="utf-8").replace('width="100%"', "", 1)
 RECORTE = {"pt": "104 209 415 511", "br": "521 299 455 421", "todos": "104 209 872 511"}   # qué parte del dibujo se ve
 TINTA = marca.CONFIG["color_tinta"]
@@ -23,7 +23,7 @@ CSS = """* { box-sizing: border-box; margin: 0; padding: 0; }
 body { width: 1080px; height: 1350px; display: flex; flex-direction: column; overflow: hidden;
   background: #FFFFFF; font: 500 38px/1.38 Archivo, 'DejaVu Sans', 'Noto Color Emoji', sans-serif; }
 .franja { flex: none; height: 262px; background: __CLARO__; padding: 0 80px; display: flex; align-items: flex-end; justify-content: space-between; }
-.franja p { align-self: center; font-size: __CUERPO__px; line-height: .95; font-weight: 800; font-stretch: 88%; letter-spacing: -.02em; color: __ROTULO__; }
+.franja p { align-self: center; font-size: 92px; line-height: .95; font-weight: 800; font-stretch: 88%; letter-spacing: -.02em; color: __ROTULO__; }
 .franja span { display: block; font-size: 42px; letter-spacing: 0; font-weight: 700; color: __TINTA__; margin-bottom: 6px; }
 .franja div { flex: none; height: 216px; } .franja svg { width: auto; }
 .f { flex: 1; min-height: 0; padding: 56px 80px 52px; overflow: hidden; display: flex; flex-direction: column; gap: 36px;
@@ -46,8 +46,7 @@ def pagina(publico, dentro, fuente, detalle, aviso, story=False, css=""):
     pequeno, grande = ETIQUETA[publico].rsplit(" ", 1)
     estilo = CSS
     for hueco, valor in {"__CLARO__": marca.CONFIG["color_claro"], "__TINTA__": TINTA, "__FONDO__": FONDO[publico],
-                         "__LETRA__": LETRA[publico], "__CUERPO__": "78" if publico == "todos" else "92",
-                         "__ROTULO__": TINTA if publico == "todos" else FONDO[publico]}.items():
+                         "__LETRA__": LETRA[publico], "__ROTULO__": TINTA if publico == "todos" else FONDO[publico]}.items():
         estilo = estilo.replace(hueco, valor)
     ave = AVES.replace(RECORTE["todos"], RECORTE[publico], 1)
     letras = pathlib.Path("marca/letras.svg").read_text(encoding="utf-8")
