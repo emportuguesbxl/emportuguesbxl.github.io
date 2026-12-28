@@ -455,8 +455,9 @@ STORY_TEMPLATE = marca.poner("""<!doctype html><html lang="pt"><head><meta chars
 
 def story_text(caption):
     """Texto, fuente, detalle y público de la story, sacados del pie de foto. None si no lo ha escrito el bot."""
+    caption = publico.sin_hashtags(caption)
     queued = next((x for x in read_queue_file().get("publicaciones", [])
-                   if x.get("enlace") and x["texto"].strip() == caption.strip()), None)
+                   if x.get("enlace") and publico.sin_hashtags(x["texto"]).strip() == caption.strip()), None)
     notice = (queued["titulo"], queued["enlace"], queued.get("fuente", "")) if queued else link_from_caption(caption)
     if notice:
         title, link, source = notice
@@ -1406,6 +1407,7 @@ DRILL_ASK = ("Puede ser un simulacro o una prueba, o no se ha podido leer el com
 def send_proposal(state, pid, item, auto_at=None):
     """Envía la propuesta a Telegram. Sin auto_at, el plazo para publicarse sola cuenta desde este mensaje.
     Las que llevan "manual" no tienen plazo: solo salen con el botón."""
+    item["caption"] = publico.con_hashtags(item["caption"], item.get("publico", "todos"))
     auto_at = auto_at or auto_time(state, datetime.now(timezone.utc) + timedelta(hours=AUTO_HOURS),
                                    item.get("urgent", False))
     local = auto_at.astimezone(TIMEZONE)
@@ -1674,7 +1676,7 @@ def publish_queue(state):
     if quota_full():
         return
     if pid not in state["pending"]:
-        new = {"caption": entry["texto"], "date": date.today().isoformat(), "queue": True,
+        new = {"caption": publico.con_hashtags(entry["texto"], entry["publico"]), "date": date.today().isoformat(), "queue": True,
                "publico": entry["publico"]}
         if entry.get("enlace"):
             new["link"] = [entry["titulo"], entry["enlace"], entry.get("fuente", "")]

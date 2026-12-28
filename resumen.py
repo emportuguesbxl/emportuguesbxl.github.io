@@ -199,8 +199,8 @@ def caption(items, day):
               "Títulos e frases traduzidos automaticamente. O texto válido é o original.", "",
               "Conta não oficial."]
     text = "\n".join(lines)
-    if len(text) > 2200:   # tope de Instagram: se quitan las frases y quedan titulares y enlaces
-        return caption([{**n, "phrase_pt": ""} for n in items], day) if any(n["phrase_pt"] for n in items) else text[:2200]
+    if len(text) > 2100:   # tope de Instagram, 2200, menos los hashtags que añade bot.py: se quitan las frases y quedan titulares y enlaces
+        return caption([{**n, "phrase_pt": ""} for n in items], day) if any(n["phrase_pt"] for n in items) else text[:2100]
     return text
 
 

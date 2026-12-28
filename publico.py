@@ -7,12 +7,17 @@ A quién va dirigido cada aviso y cómo se ve: una franja clara con las palabras
 
 El valor va en "publico", en sources.json, cola.json y enlaces.json. Los colores se cambian en marca.json.
 """
-import pathlib
+import pathlib, re
 
 import marca
 
 ETIQUETA = {"pt": "Para a comunidade portuguesa", "br": "Para a comunidade brasileira",
             "todos": "Para quem fala português"}
+# Instagram admite cinco por publicación
+HASHTAGS = {"pt": "#comunidadeportuguesa #portuguesnabelgica #belgica #bruxelas #brussels",
+            "br": "#comunidadebrasileira #portuguesnabelgica #belgica #bruxelas #brussels",
+            "todos": "#portuguesnabelgica #belgica #bruxelas #bruxelles #brussels"}
+TOPE = 2200   # caracteres que admite Instagram en el texto
 AVES = pathlib.Path("marca/aves.svg").read_text(encoding="utf-8").replace('width="100%"', "", 1)
 RECORTE = {"pt": "104 209 415 511", "br": "558 299 418 421", "todos": "104 209 872 511"}   # qué parte del dibujo se ve
 TINTA = marca.CONFIG["color_tinta"]
@@ -39,6 +44,16 @@ body { width: 1080px; height: 1350px; display: flex; flex-direction: column; ove
 .bxl { flex: none; width: 132px; height: 75px; }
 .story { height: 1920px; } .story .franja { height: 560px; } .story .franja p { margin-top: 210px; } .story .franja div { height: 230px; }
 .story .f { padding-top: 72px; padding-bottom: 72px; } .story .pie { padding-bottom: 250px; }"""
+
+
+def con_hashtags(texto, publico):
+    """Añade los hashtags al final. No los pone si el texto ya trae alguno o si no caben."""
+    completo = f"{texto}\n\n{HASHTAGS[publico]}"
+    return texto if re.search(r"(?<!\S)#\w", texto) or len(completo) > TOPE else completo
+
+
+def sin_hashtags(texto):
+    return re.sub(r"\n\n#\w+(?: #\w+)*\s*$", "", texto)
 
 
 def pagina(publico, dentro, fuente, detalle, aviso, story=False, css=""):
