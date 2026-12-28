@@ -119,7 +119,7 @@ def same_story(a, b):
     if share >= 0.5 or common >= 3 and share >= 0.4 or common >= 5 and share >= 0.3:
         return True
     x, y = topic(a), topic(b)   # el mismo hecho contado con otras palabras
-    return len(x & y) >= 3 and len(x & y) / min(len(x), len(y)) >= 0.35
+    return len(x & y) >= 3 and len(x & y) / min(len(x), len(y)) >= 0.27
 
 
 def topic(text):

@@ -2,7 +2,7 @@
 Nombre de la cuenta, colores y logo. Se cambian en marca.json y en la carpeta marca/, sin tocar código:
 
   marca/simbolo.svg   el logo redondo
-  marca/aves.svg      el gallo y el tucán, cortados por abajo para que se apoyen en una línea
+  marca/aves.svg      el gallo y el sabiá, cortados por abajo para que se apoyen en una línea
   marca/letras.svg    "bxl". Usa currentColor: cada tarjeta le da su color
   marca/icono.svg     el icono de la página web
 

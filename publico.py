@@ -2,7 +2,7 @@
 A quién va dirigido cada aviso y cómo se ve: una franja clara con las palabras y el ave, y debajo el color.
 
   pt      gallo y rojo, comunidad portuguesa
-  br      tucán y verde, comunidad brasileña
+  br      sabiá y verde, comunidad brasileña
   todos   las dos aves y naranja, quien habla portugués, sea de donde sea
 
 El valor va en "publico", en sources.json, cola.json y enlaces.json. Los colores se cambian en marca.json.
@@ -14,7 +14,7 @@ import marca
 ETIQUETA = {"pt": "Para a comunidade portuguesa", "br": "Para a comunidade brasileira",
             "todos": "Para quem fala português"}
 AVES = pathlib.Path("marca/aves.svg").read_text(encoding="utf-8").replace('width="100%"', "", 1)
-RECORTE = {"pt": "104 209 415 511", "br": "521 299 455 421", "todos": "104 209 872 511"}   # qué parte del dibujo se ve
+RECORTE = {"pt": "104 209 415 511", "br": "558 299 418 421", "todos": "104 209 872 511"}   # qué parte del dibujo se ve
 TINTA = marca.CONFIG["color_tinta"]
 FONDO = {k: marca.CONFIG[f"color_{k}"] for k in ETIQUETA}
 LETRA = {"pt": "#FFFFFF", "br": "#FFFFFF", "todos": TINTA}
