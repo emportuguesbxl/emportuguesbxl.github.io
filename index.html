@@ -167,8 +167,8 @@ footer{font-size:15px;max-width:62ch}
 <g class="bico" clip-path="url(#pico)"><path fill="#F58A1F" d="M500 280H700V520H500Z"/><path fill="#16181D" d="M500 372L584 456L500 540Z"/></g>
 <g class="olho"><circle cx="762" cy="372" r="58" fill="#17357F"/><circle cx="762" cy="372" r="40" fill="#fff"/><circle class="pupila" cx="752" cy="372" r="20" fill="#16181D"/></g>
 </g></g>
-<g class="balao" data-ave="pt"><path fill="#fff" d="M590 214H930A46 46 0 0 1 976 260V334A46 46 0 0 1 930 380H640L556 424L584 376A46 46 0 0 1 544 334V260A46 46 0 0 1 590 214Z"/><text x="760" y="330">Ora viva!</text></g>
-<g class="balao" data-ave="br"><path fill="#fff" d="M176 214H420A46 46 0 0 1 466 260V334A46 46 0 0 1 430 379L486 424L390 380H176A46 46 0 0 1 130 334V260A46 46 0 0 1 176 214Z"/><text x="298" y="330">E aí!</text></g>
+<g class="balao" data-ave="pt"><path fill="#fff" d="M590 214H930A46 46 0 0 1 976 260V334A46 46 0 0 1 930 380H640L556 424L584 376A46 46 0 0 1 544 334V260A46 46 0 0 1 590 214Z"/><text x="760" y="330">Olá!</text></g>
+<g class="balao" data-ave="br"><path fill="#fff" d="M176 214H420A46 46 0 0 1 466 260V334A46 46 0 0 1 430 379L486 424L390 380H176A46 46 0 0 1 130 334V260A46 46 0 0 1 176 214Z"/><text x="298" y="330">Oi!</text></g>
 </svg>
 </header>
 <div>
@@ -303,7 +303,7 @@ leer('noticias.json').then(datos => {
 Promise.all([leer('enlaces.json'), marca]).then(([list, cuenta]) => {
   const box = document.getElementById('posts'), caja = box.querySelector('.avisos');
   // "publico" dice a quién va dirigido: pt, br o todos. El color, el ave y el rótulo son los de la tarjeta de Instagram
-  const PUBLICO = {pt: ['pt', 'Para a comunidade portuguesa', '104 209 415 511'], br: ['br', 'Para a comunidade brasileira', '521 299 455 421'], todos: ['be', 'Para as duas comunidades', '104 209 872 511']};
+  const PUBLICO = {pt: ['pt', 'Para a comunidade portuguesa', '104 209 415 511'], br: ['br', 'Para a comunidade brasileira', '521 299 455 421'], todos: ['be', 'Para quem fala português', '104 209 872 511']};
   for (const x of list.filter(x => /^https?:[/][/]/.test(x.url)).slice(0, 24)) {
     const a = el('a', {href: x.url, textContent: x.title}), h = el('h3', {}), p = el('p', {}), para = el('p', {className: 'para'});
     const publico = PUBLICO[x.publico] ? x.publico : 'todos', [clase, rotulo, recorte] = PUBLICO[publico];
