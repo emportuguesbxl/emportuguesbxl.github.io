@@ -1,6 +1,7 @@
 [
   {
     "id": "consulado-brasil",
+    "publico": "br",
     "name": "Consulado-Geral do Brasil em Bruxelas",
     "type": "page",
     "url": "https://www.gov.br/mre/pt-br/consulado-bruxelas/noticias-do-consulado",
@@ -9,6 +10,7 @@
   },
   {
     "id": "embaixada-portugal",
+    "publico": "pt",
     "name": "Embaixada de Portugal em Bruxelas",
     "type": "page",
     "url": "https://bruxelas.embaixadaportugal.mne.gov.pt/pt/a-embaixada/noticias",
@@ -19,6 +21,7 @@
   },
   {
     "id": "centro-crisis",
+    "publico": "todos",
     "name": "Centro de Crise Nacional da Bélgica",
     "type": "page",
     "url": "https://crisiscenter.be/fr",
@@ -53,6 +56,7 @@
   },
   {
     "id": "centro-crisis-noticias",
+    "publico": "todos",
     "name": "Centro de Crise Nacional da Bélgica",
     "type": "page",
     "url": "https://centredecrise.be/fr/newsroom",
@@ -87,6 +91,7 @@
   },
   {
     "id": "stib-avisos",
+    "publico": "todos",
     "name": "STIB, transportes de Bruxelas",
     "type": "stib",
     "url": "https://api-management-discovery-production.azure-api.net/api/datasets/stibmivb/rt/TravellersInformation",

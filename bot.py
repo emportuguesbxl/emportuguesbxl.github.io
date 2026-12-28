@@ -59,6 +59,8 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; avisos-bot/1.0)"}
 
 STATE = pathlib.Path("state.json")
 SOURCES = json.loads(pathlib.Path("sources.json").read_text(encoding="utf-8"))
+# A quién va dirigido cada aviso: "publico" en sources.json, cola.json y enlaces.json
+PUBLIC = {"pt": "Para portugueses", "br": "Para brasileiros", "todos": "Para todos"}
 LINKS = pathlib.Path("enlaces.json")   # enlaces de las publicaciones, los lee index.html (página de la bio)
 NEWS = pathlib.Path("noticias.json")    # noticias de los resúmenes publicados, las lee index.html
 NEWS_DAYS = 30
@@ -176,7 +178,7 @@ def last_date_in(text, created):
 def expired(item, today):
     created = date.fromisoformat(item["date"])
     if "Fonte: STIB" in item["caption"]:
-        last = last_date_in(item["caption"].split("\n")[0], created)
+        last = last_date_in(split_public(item["caption"])[1].split("\n")[0], created)
         return today > (last or created + timedelta(days=PENDING_DAYS_STIB))
     return today > created + timedelta(days=PENDING_DAYS)
 
@@ -232,7 +234,7 @@ def link_title(title):
     return title
 
 
-def add_link(title, url, source="", origin=""):
+def add_link(title, url, source="", origin="", public=""):
     """Pone un enlace el primero en la página de la bio. Si la dirección ya estaba, la sustituye.
     origin ("pt" o "be") fija el color cuando la dirección no dice de qué país es la fuente."""
     title = link_title(title)
@@ -240,6 +242,8 @@ def add_link(title, url, source="", origin=""):
     entry = {"title": title, "url": url, "source": source, "date": datetime.now().strftime("%Y-%m-%d")}
     if origin:
         entry["origin"] = origin
+    if public:
+        entry["publico"] = public
     links.insert(0, entry)
     save_links(links)
 
@@ -253,9 +257,18 @@ def save_news(item):
     NEWS.write_text(json.dumps(days[:NEWS_DAYS], ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def split_public(caption):
+    """Separa el "Para brasileiros." del principio: devuelve el público ("" si no lo dice) y el resto."""
+    for key, label in PUBLIC.items():
+        if caption.startswith(label + ".\n\n"):
+            return key, caption[len(label) + 3:]
+    return "", caption
+
+
 def link_from_caption(caption):
     """Título, enlace y fuente de un aviso del bot. None si no es un aviso.
     El pie de foto no lleva la dirección: se busca por título y fuente en los enlaces de la bio."""
+    caption = split_public(caption)[1]
     m = re.search(r"\n\nLink na bio\.\nFonte: (.+)", caption)
     if not m:
         return None
@@ -1162,7 +1175,7 @@ def publish_item(state, pid):
             save_news(item)
             result += "\n🔗 Noticias añadidas a la página de la bio"
         elif link:
-            add_link(*link)
+            add_link(*link, public=item.get("publico", ""))
             result += "\n🔗 Enlace añadido a la bio"
     except Exception as e:
         result += f"\n⚠️ No se pudo añadir el enlace a la bio. {explain(e)}"
@@ -1421,9 +1434,9 @@ def propose(src, item, state):
             drop_pending(state, old)
     render_card(src["name"], title, jpg, summary, link)
     body = f"\n\n{summary}" if summary else ""
-    caption = f"{title}{body}{original}\n\nLink na bio.\nFonte: {src['name']}" + DISCLAIMER
+    caption = f"{PUBLIC[src['publico']]}.\n\n{title}{body}{original}\n\nLink na bio.\nFonte: {src['name']}" + DISCLAIMER
     new = {"caption": caption, "link": [title, link, src["name"]], "date": date.today().isoformat(),
-           "src": src["id"], "key": item["link"]}
+           "src": src["id"], "key": item["link"], "publico": src["publico"]}
     if is_urgent(src, item["title"]):
         new["urgent"] = True
     if src.get("skip_drills"):
@@ -1601,7 +1614,7 @@ def still_valid(item, live):
     if expired(item, datetime.now(TIMEZONE).date()):
         return False
     undated_stib = ("Fonte: STIB" in item["caption"]
-                    and not last_date_in(item["caption"].split("\n")[0], date.fromisoformat(item["date"])))
+                    and not last_date_in(split_public(item["caption"])[1].split("\n")[0], date.fromisoformat(item["date"])))
     if undated_stib:   # incidencias del momento: solo mientras la STIB las siga mostrando
         if item.get("src") not in live:
             return None
@@ -1692,7 +1705,7 @@ def auto_publish(state, live, limit):
 
 
 # ---------------------------------------------------------------- cola de publicaciones
-# cola.json: {"activa": true, "publicaciones": [{"id", "titulo", "texto", "enlace", "fuente"}, ...]}
+# cola.json: {"activa": true, "publicaciones": [{"id", "publico", "titulo", "texto", "enlace", "fuente"}, ...]}
 # La imagen de cada una es images/<id>.jpg. "enlace" y "fuente" son opcionales.
 # Con "hasta": "2026-12-31", no se publica después de ese día.
 # "descartadas" lleva los identificadores de propuestas que no deben salir por su cuenta.
@@ -1729,7 +1742,8 @@ def publish_queue(state):
     if quota_full():
         return
     if pid not in state["pending"]:
-        new = {"caption": entry["texto"], "date": date.today().isoformat(), "queue": True}
+        new = {"caption": entry["texto"], "date": date.today().isoformat(), "queue": True,
+               "publico": entry["publico"]}
         if entry.get("enlace"):
             new["link"] = [entry["titulo"], entry["enlace"], entry.get("fuente", "")]
         state["pending"][pid] = new
