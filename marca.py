@@ -6,7 +6,8 @@ Nombre de la cuenta, colores y logo. Se cambian en marca.json y en la carpeta ma
   marca/letras.svg    "bxl". Usa currentColor: cada tarjeta le da su color
   marca/icono.svg     el icono de la página web
 
-color_casa es el fondo de los avisos de Portugal y Brasil, y color_belgica el de los belgas.
+color_casa es el color de la web y del resumen de noticias. Los de cada público (color_pt, color_br, color_todos)
+los usa publico.py.
 Con "solo_cola" en true, el bot publica la cola de cola.json y lo que se le mande por Telegram, pero no
 propone avisos ni hace el resumen de noticias.
 Mientras "activo" sea false, el bot no lee fuentes, no escribe por Telegram y no publica.
@@ -18,7 +19,7 @@ import requests
 CONFIG = json.loads(pathlib.Path("marca.json").read_text(encoding="utf-8"))
 SOLO_COLA = CONFIG.get("solo_cola", False)
 CUENTA = CONFIG["cuenta"] or "@(nome por decidir)"
-COLOR_CASA, COLOR_BELGICA = CONFIG["color_casa"], CONFIG["color_belgica"]
+COLOR_CASA = CONFIG["color_casa"]
 
 
 def poner(plantilla):
@@ -27,7 +28,7 @@ def poner(plantilla):
                          "__BIRDS__": pathlib.Path("marca/aves.svg").read_text(encoding="utf-8"),
                          "__LETTERS__": pathlib.Path("marca/letras.svg").read_text(encoding="utf-8"),
                          "__ACCOUNT__": CUENTA, "__HOME__": COLOR_CASA,
-                         "__ACCENT__": CONFIG["color_acento"], "__INK__": CONFIG["color_tinta"]}.items():
+                         "__INK__": CONFIG["color_tinta"]}.items():
         plantilla = plantilla.replace(marca, valor)
     return plantilla
 

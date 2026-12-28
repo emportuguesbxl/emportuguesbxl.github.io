@@ -19,6 +19,9 @@ RULES = [
     "Bruxelas, Bélgica, Flandres, Valónia, Antuérpia, Gante, Lovaina, Paris.",
     "Translate job titles and common nouns: primeiro-ministro, polícia, governo flamengo.",
     "Translate the full meaning. Do not summarise, omit or add information.",
+    "Prefer gender-neutral wording when it is natural and just as exact, such as 'as pessoas que', 'quem recebe' or "
+    "'a população' instead of generic masculine nouns. Never use endings such as -e, -x or @, and leave quotations, "
+    "official names and groups that the source describes by gender unchanged.",
     "Readers are Portuguese and Brazilian. When two words are equally correct, prefer the one used in both countries.",
 ]
 

@@ -24,7 +24,7 @@ import feedparser
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
-import marca
+import marca, publico
 import resumen
 import traductor
 
@@ -40,7 +40,7 @@ DISCLAIMER = (
     "\n\nConta não oficial. Conteúdo de fontes oficiais, que pode mudar ou ficar desatualizado. "
     "Confirme sempre nos canais oficiais."
 )
-WATERMARK = f"Publicado por {marca.CUENTA} · Recomenda-se consultar os canais oficiais"
+FOOTER = f"Conta não oficial. Publicado por {marca.CUENTA} · Recomenda-se consultar os canais oficiais"
 LISTEN_MINUTES = 4            # cuánto tiempo escucha Telegram cada ejecución
 ACTIVE_MINUTES = 10           # si le escribes o pulsas un botón, sigue escuchando este tiempo más
 MAX_MINUTES = 25              # tope de cada ejecución
@@ -59,8 +59,6 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; avisos-bot/1.0)"}
 
 STATE = pathlib.Path("state.json")
 SOURCES = json.loads(pathlib.Path("sources.json").read_text(encoding="utf-8"))
-# A quién va dirigido cada aviso: "publico" en sources.json, cola.json y enlaces.json
-PUBLIC = {"pt": "Para portugueses", "br": "Para brasileiros", "todos": "Para todos"}
 LINKS = pathlib.Path("enlaces.json")   # enlaces de las publicaciones, los lee index.html (página de la bio)
 NEWS = pathlib.Path("noticias.json")    # noticias de los resúmenes publicados, las lee index.html
 NEWS_DAYS = 30
@@ -258,8 +256,8 @@ def save_news(item):
 
 
 def split_public(caption):
-    """Separa el "Para brasileiros." del principio: devuelve el público ("" si no lo dice) y el resto."""
-    for key, label in PUBLIC.items():
+    """Separa el "Para a comunidade brasileira." del principio: devuelve el público ("" si no lo dice) y el resto."""
+    for key, label in publico.ETIQUETA.items():
         if caption.startswith(label + ".\n\n"):
             return key, caption[len(label) + 3:]
     return "", caption
@@ -308,68 +306,12 @@ TWEET_LAYOUT = """() => {
   if (m && m.naturalWidth < 1.3 * m.naturalHeight) document.querySelector('.w').classList.add('side');
 }"""
 
-CARD_TEMPLATE = marca.poner("""<!doctype html><html lang="pt"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-<style>body { margin: 0; } .s:empty { display: none; }</style></head><body>
-<div style="width: 1080px; height: 1350px; box-sizing: border-box; background: __BG__; color: #FFFFFF; font-family: Archivo, 'DejaVu Sans', sans-serif; display: flex; flex-direction: column">
-<div class="f" style="flex: 1; min-height: 0; padding: 84px 80px 184px; display: flex; flex-direction: column; gap: 44px; overflow: hidden">
-<h1 class="t" style="margin: 0; font-size: 100px; font-weight: 800; font-stretch: 78%; letter-spacing: -0.012em; line-height: 1; text-wrap: balance; overflow-wrap: break-word">__TITLE__</h1>
-<p class="s" style="margin: 0; font-size: 38px; line-height: 1.38; font-weight: 500">__SUMMARY__</p>
-</div>
-<div style="flex: none; background: #FFFFFF; color: __INK__; padding: 44px 80px 40px; display: flex; flex-direction: column; gap: 34px">
-<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<p style="margin: 0; font-size: 38px; line-height: 1.14; font-weight: 800; font-stretch: 80%">__SRC__</p>
-<p style="margin: 0; font-size: 29px; line-height: 1.35; font-weight: 500">Aviso de __DATE__<br>Link na bio, __DOMAIN__</p>
-</div>
-<div style="flex: none; align-self: flex-start; width: 270px; margin-top: -202px">
-<div style="height: 158px">__BIRDS__</div>
-<div style="width: 140px; height: 79px; margin: 14px auto 0; color: __HOME__">__LETTERS__</div>
-</div>
-</div>
-<p style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 500; font-stretch: 88%; white-space: nowrap; color: #4A5669">Conta não oficial. __WATERMARK__</p>
-</div>
-</div>
-</body></html>""")
-
 # Tarjeta de un tweet. Sin la foto de perfil de la cuenta, para que no parezca una publicación suya.
-TWEET_TEMPLATE = marca.poner("""<!doctype html><html lang="pt"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-<style>body, p { margin: 0; } .t:empty, .n:empty { display: none; }
-.t { overflow-wrap: break-word; }
-.w { flex: 1 1 0; display: flex; flex-direction: column; gap: 36px; }
-.w:not(:has(.m)) { flex: none; }
-.m { flex: 1 1 0; min-height: 400px; object-fit: contain; object-position: left top; display: block; }
-.side { flex-direction: row; } .side .t { flex: 1 1 0 !important; min-width: 0; } .side .m { flex: none; width: 480px; min-height: 0; max-height: 100%; }</style></head><body>
-<div style="width: 1080px; height: 1350px; box-sizing: border-box; background: __BG__; color: #FFFFFF; font-family: Archivo, 'DejaVu Sans', 'Noto Color Emoji', sans-serif; display: flex; flex-direction: column">
-<div class="f" style="flex: 1; min-height: 0; padding: 64px 80px 184px; display: flex; flex-direction: column; gap: 36px; overflow: hidden">
-<div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 40px">
-<p style="font-size: 36px; font-weight: 700; font-stretch: 84%; white-space: nowrap">Tweet de @__USER__</p>
-</div>
-<div class="w">
-<p class="t" style="flex: none; font-weight: 700; font-stretch: 80%; letter-spacing: -0.006em; line-height: 1.12; white-space: pre-line">__TEXT__</p>
-__PHOTO__
-</div>
-<p class="n" style="flex: none; font-size: 30px; line-height: 1.3; font-weight: 600; color: #F2CF73">__NOTE__</p>
-</div>
-<div style="flex: none; background: #FFFFFF; color: __INK__; padding: 40px 80px 36px; display: flex; flex-direction: column; gap: 30px">
-<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
-<p style="font-size: 38px; line-height: 1.14; font-weight: 800; font-stretch: 80%">__NAME__</p>
-<p style="font-size: 29px; line-height: 1.35; font-weight: 500">Tweet de __DATE__<br>Original em x.com, link na bio</p>
-</div>
-<div style="flex: none; align-self: flex-start; width: 270px; margin-top: -198px">
-<div style="height: 158px">__BIRDS__</div>
-<div style="width: 140px; height: 79px; margin: 14px auto 0; color: __HOME__">__LETTERS__</div>
-</div>
-</div>
-<p style="font-size: 22px; line-height: 1.3; font-weight: 500; font-stretch: 88%; white-space: nowrap; color: #4A5669">Conta não oficial. __WATERMARK__</p>
-</div>
-</div>
-</body></html>""")
-
-# Color de fondo según el origen del aviso
-CARD_HOME, CARD_BE = marca.COLOR_CASA, marca.COLOR_BELGICA   # avisos de Portugal y Brasil, avisos belgas
+TWEET_CSS = """.t { font-weight: 700; font-stretch: 80%; letter-spacing: -.006em; line-height: 1.12; text-wrap: initial; white-space: pre-line; }
+.t:empty, .n:empty { display: none; }
+.w { flex: 1 1 0; display: flex; flex-direction: column; gap: 36px; } .w:not(:has(.m)) { flex: none; }
+.m { flex: 1 1 0; min-height: 300px; object-fit: contain; object-position: left top; display: block; }
+.side { flex-direction: row; } .side .t { flex: 1 1 0 !important; min-width: 0; } .side .m { flex: none; width: 440px; min-height: 0; max-height: 100%; }"""
 MONTHS = resumen.MONTHS
 
 # Pone el titular al tamaño más grande que cabe en la tarjeta, entre los dos límites
@@ -387,32 +329,22 @@ FIT_TITLE = """(range) => {
 }"""
 
 
-def origin(link):
-    """Dominio de la fuente y color que le toca."""
-    domain = urlparse(link).netloc.removeprefix("www.") or "a fonte oficial"
-    belgian = domain.endswith(".be") or "stib" in domain
-    return domain, CARD_BE if belgian else CARD_HOME
+def source_domain(link):
+    return urlparse(link).netloc.removeprefix("www.") or "a fonte oficial"
 
 
 def long_date(d):
     return f"{d.day} de {MONTHS[d.month - 1]} de {d.year}"
 
 
-def render_card(source_name, title, out_jpg, summary="", link=""):
+def render_card(source_name, title, out_jpg, public, summary="", link=""):
     paras = [x for x in summary.split("\n\n") if x]
     short = " ".join(paras[:2])
     if len(short) > 360:
         short = short[:360].rsplit(" ", 1)[0] + "…"
-    domain, color = origin(link)
-    today = datetime.now()
-    page_html = (CARD_TEMPLATE
-                 .replace("__BG__", color)
-                 .replace("__WATERMARK__", html.escape(WATERMARK))
-                 .replace("__SRC__", html.escape(source_name))
-                 .replace("__TITLE__", html.escape(title))
-                 .replace("__SUMMARY__", html.escape(short))
-                 .replace("__DOMAIN__", html.escape(domain))
-                 .replace("__DATE__", long_date(today)))
+    inside = f'<h1 class="t">{html.escape(title)}</h1><p class="s">{html.escape(short)}</p>'
+    details = f"Aviso de {long_date(datetime.now())}<br>Link na bio, {html.escape(source_domain(link))}"
+    page_html = publico.pagina(public, inside, html.escape(source_name), details, html.escape(FOOTER))
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1080, "height": 1350})
@@ -423,15 +355,16 @@ def render_card(source_name, title, out_jpg, summary="", link=""):
         browser.close()
 
 
-def render_tweet(tweet, text, notes, color, out_jpg):
+def render_tweet(tweet, text, notes, public, out_jpg):
     photo = ""
     if tweet["photo"]:
         photo = f'<img class="m" alt="" src="data:image/jpeg;base64,{base64.b64encode(tweet["photo"]).decode()}">'
-    fields = {"BG": color, "PHOTO": photo, "USER": html.escape(tweet["user"]), "NAME": html.escape(tweet["name"]),
-              "DATE": long_date(tweet["date"]), "NOTE": "<br>".join(map(html.escape, notes)),
-              "WATERMARK": html.escape(WATERMARK), "TEXT": re.sub(r"(?<=[a-z])/(?=[A-Za-z])", "/<wbr>", html.escape(text))}   # deja partir los enlaces
-    # de una sola pasada: así un tweet que contenga "__NOTE__" no altera la plantilla
-    page_html = re.sub(r"__([A-Z]+)__", lambda m: fields[m.group(1)], TWEET_TEMPLATE)
+    body = re.sub(r"(?<=[a-z])/(?=[A-Za-z])", "/<wbr>", html.escape(text))   # deja partir los enlaces
+    inside = (f'<p style="font-size: 36px; font-weight: 700">Tweet de @{html.escape(tweet["user"])}</p>'
+              f'<div class="w"><p class="t" style="flex: none">{body}</p>{photo}</div>'
+              f'<p class="n" style="font-size: 30px; line-height: 1.3; font-weight: 600">{"<br>".join(map(html.escape, notes))}</p>')
+    details = f"Tweet de {long_date(tweet['date'])}<br>Original em x.com, link na bio"
+    page_html = publico.pagina(public, inside, html.escape(tweet["name"]), details, html.escape(FOOTER), css=TWEET_CSS)
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1080, "height": 1350})
@@ -503,29 +436,7 @@ def quota_full():
 STORY_HOURS = 24       # no se llevan a stories publicaciones más antiguas
 STORY_TRIES = 3        # intentos de cada story antes de avisar
 
-# Las dos plantillas dejan libre lo que tapa la interfaz de Instagram: unos 250 px arriba y 340 px abajo.
-# Esta es la de los avisos del bot.
-STORY_NOTICE = marca.poner("""<!doctype html><html lang="pt"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-<style>body, p, h1 { margin: 0; } .a { position: absolute; left: 80px; right: 80px; }
-.t, .b { font-weight: 800; font-stretch: 78%; letter-spacing: -0.012em; line-height: 1; }
-.t p { font-size: .4em; line-height: 1.08; font-weight: 700; margin-top: .55em; }</style></head><body>
-<div style="position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #FFFFFF; color: __INK__; font-family: Archivo, 'DejaVu Sans', sans-serif">
-<div style="position: absolute; left: 0; top: 0; width: 1080px; height: 560px; background: __COLOR__"></div>
-<div style="position: absolute; left: 280px; top: 255px; width: 520px; height: 305px">__BIRDS__</div>
-<div class="a f" style="top: 620px; height: 535px; overflow: hidden"><div class="t" style="text-wrap: balance">__TITLE__</div></div>
-<div class="a" style="bottom: 340px; display: flex; flex-direction: column; gap: 34px">
-<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
-<div><p style="font-size: 38px; font-weight: 800; font-stretch: 80%; line-height: 1.14">__SRC__</p>
-<p style="font-size: 30px; font-weight: 500; margin-top: 8px">__DOMAIN__</p></div>
-<div style="flex: none; display: block; width: 130px; height: 130px">__LOGO__</div>
-</div>
-<p class="b" style="background: __COLOR__; color: #FFFFFF; text-align: center; font-size: 76px; padding: 26px 34px 30px">Link na bio</p>
-<p style="font-size: 26px; font-weight: 500; color: #4A5669">Conta não oficial. Recomenda-se consultar os canais oficiais</p>
-</div>
-</div>
-</body></html>""")
-
+# La story de los avisos sale de publico.py. Deja libre lo que tapa Instagram: unos 250 px arriba y abajo.
 # Para lo que se sube a mano, que solo tiene la imagen
 STORY_TEMPLATE = marca.poner("""<!doctype html><html lang="pt"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
@@ -542,14 +453,14 @@ STORY_TEMPLATE = marca.poner("""<!doctype html><html lang="pt"><head><meta chars
 
 
 def story_text(caption):
-    """Texto, fuente, detalle y color de la story, sacados del pie de foto. None si no lo ha escrito el bot."""
+    """Texto, fuente, detalle y público de la story, sacados del pie de foto. None si no lo ha escrito el bot."""
     queued = next((x for x in read_queue_file().get("publicaciones", [])
                    if x.get("enlace") and x["texto"].strip() == caption.strip()), None)
     notice = (queued["titulo"], queued["enlace"], queued.get("fuente", "")) if queued else link_from_caption(caption)
     if notice:
         title, link, source = notice
-        domain, color = origin(link)
-        return html.escape(title), source, domain, color
+        public = queued["publico"] if queued else split_public(caption)[0] or "todos"
+        return html.escape(title), source, f"Link na bio, {source_domain(link)}", public
     tweet = re.search(r"Link na bio\. Tweet original: https://x\.com/(\w+)/status/\d+\nFonte: @", caption)
     if tweet:
         user, body = tweet.group(1), caption[:tweet.start()].strip()
@@ -557,15 +468,14 @@ def story_text(caption):
         text = " ".join(URL_RE.sub("", translated.group(1) if translated else body).split())
         if not re.search(r"\w", text):   # solo lleva foto
             return None
-        belgian = not HOME_X.search(user) and (BELGIAN_X.search(user) or translated)
         return (html.escape(cut_text(text, 280)), f"@{user} no X",
-                "Tradução automática do tweet" if translated else "Tweet", CARD_BE if belgian else CARD_HOME)
+                ("Tradução automática do tweet" if translated else "Tweet") + ". Link na bio", tweet_public(user))
     if caption.startswith(resumen.CAPTION_START):
         blocks = [x.split("\n") for x in caption.split("\n\n")]
         news = [x[0] for x in blocks if len(x) > 1 and re.search(r": https?://\S+$", x[-1])]
         day = blocks[0][0][len(resumen.CAPTION_START):]
         return ("Notícias de hoje" + "".join(f"<p>{html.escape(n)}</p>" for n in news),
-                f"Bruxelas e Bélgica, {day}", "Títulos traduzidos automaticamente", CARD_HOME)
+                f"Bruxelas e Bélgica, {day}", "Títulos traduzidos automaticamente. Link na bio", "todos")
     return None
 
 
@@ -574,9 +484,9 @@ def render_story(post, out_jpg):
     caption = post.get("caption") or ""
     text = story_text(caption)
     if text:
-        fields = dict(zip(("TITLE", "SRC", "DOMAIN", "COLOR"), (text[0], *map(html.escape, text[1:]))))
-        # de una sola pasada: así un tweet que contenga "__SRC__" no altera la plantilla
-        page_html = re.sub(r"__([A-Z]+)__", lambda m: fields[m.group(1)], STORY_NOTICE)
+        title, source, details, public = text
+        page_html = publico.pagina(public, f'<div class="t">{title}</div>', html.escape(source), html.escape(details),
+                                   html.escape(FOOTER), story=True)
     else:
         page_html = (STORY_TEMPLATE
                      .replace("__TEXT__", "Link na bio" if BIO_RE.search(caption) else "Nova publicação")
@@ -931,6 +841,13 @@ def tweet_origin(tweet):
     return "be" if BELGIAN_X.search(tweet["user"]) or tweet["lang"] in ("fr", "nl", "de") else "pt"
 
 
+def tweet_public(user):
+    """A quién se dirige un tweet, por el nombre de la cuenta. Si no se sabe, a las dos comunidades."""
+    if re.search(r"bra[sz]il|cgb|itamaraty|mre", user, re.I):
+        return "br"
+    return "pt" if re.search(r"portug|mne", user, re.I) else "todos"
+
+
 def tweet_notes(tweet, translated):
     """Avisos que van en la tarjeta debajo del texto."""
     notes = []
@@ -978,16 +895,17 @@ def propose_tweet(state, tweet, extra="", keep_language=False):
     if tweet["photo_url"]:
         tweet["photo"] = download_photo(tweet["photo_url"])
     url = f"https://x.com/{tweet['user']}/status/{tid}"
-    where = tweet_origin(tweet)
+    where, public = tweet_origin(tweet), tweet_public(tweet["user"])
     render_tweet(tweet, card_text or tweet["text"], tweet_notes(tweet, bool(card_text)),
-                 CARD_BE if where == "be" else CARD_HOME, IMG_DIR / f"{tid}.jpg")
+                 public, IMG_DIR / f"{tid}.jpg")
     own = URL_RE.search(extra)   # si escribes un enlace, la web lleva a ese en vez de al tweet
     link = clean_url(own.group(0)) if own else url
     lines = (extra or translated or tweet["full"]).split("\n")   # en la web va la primera línea con texto
     title = next((t for t in (" ".join(URL_RE.sub("", x).split()) for x in lines) if len(words(t)) > 1),
                  f"Tweet de @{tweet['user']}")
     item = {"caption": tweet_caption(tweet, translated, extra), "tweet": tid,
-            "link": [title, link, f"@{tweet['user']} no X", where], "date": date.today().isoformat()}
+            "link": [title, link, f"@{tweet['user']} no X", where], "date": date.today().isoformat(),
+            "publico": public}
     old = state["pending"].get(tid)
     send_proposal(state, tid, item)
     if old:   # lo has mandado otra vez, quizá con otro texto: vale la última
@@ -1432,9 +1350,9 @@ def propose(src, item, state):
     if src.get("pattern"):   # la página es la misma: la propuesta nueva sustituye a la anterior
         for old in [k for k, v in state["pending"].items() if v.get("link", ["", ""])[1] == link]:
             drop_pending(state, old)
-    render_card(src["name"], title, jpg, summary, link)
+    render_card(src["name"], title, jpg, src["publico"], summary, link)
     body = f"\n\n{summary}" if summary else ""
-    caption = f"{PUBLIC[src['publico']]}.\n\n{title}{body}{original}\n\nLink na bio.\nFonte: {src['name']}" + DISCLAIMER
+    caption = f"{publico.ETIQUETA[src['publico']]}.\n\n{title}{body}{original}\n\nLink na bio.\nFonte: {src['name']}" + DISCLAIMER
     new = {"caption": caption, "link": [title, link, src["name"]], "date": date.today().isoformat(),
            "src": src["id"], "key": item["link"], "publico": src["publico"]}
     if is_urgent(src, item["title"]):

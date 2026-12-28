@@ -1,6 +1,6 @@
 # Bot de avisos en portugués
 
-Cuenta de Instagram no oficial para portugueses y brasileños en Bélgica. Está en preparación y apagada: mientras `"activo"` sea `false` en `marca.json`, el bot no lee fuentes, no escribe por Telegram y no publica.
+Cuenta de Instagram no oficial para las comunidades portuguesa y brasileña en Bélgica. Está en preparación y apagada: mientras `"activo"` sea `false` en `marca.json`, el bot no lee fuentes, no escribe por Telegram y no publica.
 
 ## Qué hace
 
@@ -11,6 +11,10 @@ Cuenta de Instagram no oficial para portugueses y brasileños en Bélgica. Está
 - `muestra.yml` hace tarjetas de ejemplo con las fuentes reales y no publica nada.
 
 La Embajada de Portugal está apagada en `sources.json` porque su web rechaza las visitas desde GitHub.
+
+## A quién va cada aviso
+
+Cada fuente de `sources.json` y cada publicación de `cola.json` lleva `"publico"`: `pt` (comunidad portuguesa), `br` (comunidad brasileña) o `todos`. De ahí salen el color, el ave y la frase con la que empieza el texto. Está en `publico.py`.
 
 ## Cambiar el nombre, los colores o el logo
 
