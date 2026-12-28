@@ -1,7 +1,15 @@
 {
  "offset": 817177132,
  "seen": {},
- "pending": {},
+ "pending": {
+  "cola-capa": {
+   "caption": "Bruxelas em português. Avisos para as comunidades portuguesa e brasileira, e para quem mais fale português em Bruxelas e no resto da Bélgica.\n\nAqui divulgamos o que publicam a Embaixada de Portugal, o Consulado-Geral do Brasil e outras fontes oficiais, portuguesas, brasileiras e belgas.\n\nOs links úteis estão na bio: https://emportuguesbxl.github.io\n\nConta não oficial.\n\n#portuguesnabelgica #belgica #bruxelas #bruxelles #brussels",
+   "date": "2026-12-28",
+   "queue": true,
+   "publico": "todos",
+   "creation_id": "18202693993401219"
+  }
+ },
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
