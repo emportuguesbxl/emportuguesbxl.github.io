@@ -189,7 +189,14 @@
   "ongeval",
   "inbraak",
   "burglary",
-  "cambriolage"
+  "cambriolage",
+  "zwaargewond*",
+  "lichtgewond*",
+  "aangereden",
+  "blessés",
+  "struck by",
+  "percuté*",
+  "renversé*"
  ],
  "fuera": [
   "football",
