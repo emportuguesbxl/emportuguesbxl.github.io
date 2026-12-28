@@ -27,5 +27,10 @@ El nombre y los colores están en `marca.json`. El logo está en la carpeta `mar
 3. Crear el entorno `espera` con un temporizador de 20 minutos (Settings > Environments). Marca el ritmo del bot en `reloj.yml`.
 4. Crear el secreto `CLAVE_SECRETOS`, una clave de GitHub limitada a este repositorio con el permiso Secrets de lectura y escritura. La usa `renovar-token.yml` para renovar `IG_TOKEN` cada lunes.
 5. Poner `"activo": true` en `marca.json` y lanzar `bot.yml` a mano. Con `"solo_cola": true` publica las publicaciones preparadas de `cola.json` y el resumen de noticias, que se apaga en `resumen.json`. Con `false` hace también los avisos.
+6. Crear el secreto `WEIR_KEY` para leer las cuentas de X de `sources.json`. Sin él, el bot se las salta.
+
+## Cuentas de X
+
+La fuente `x-cuentas` lee dos veces al día los ministerios de Exteriores de Portugal y Brasil. `"solo_avisos"` deja pasar solo los avisos a ciudadanos (`is_notice` en `bot.py`). `"con_solo_cola"` hace que se lea aunque `"solo_cola"` sea `true`; en ese caso, los tweets esperan en Telegram y solo salen al pulsar Publicar.
 
 La primera vez, el bot memoriza lo que ya hay en cada web sin proponerlo. Solo la STIB propone sus avisos vigentes desde el principio.

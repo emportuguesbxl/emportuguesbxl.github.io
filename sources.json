@@ -105,5 +105,15 @@
     ],
     "translate_from": "fr",
     "propose_on_first_run": true
+  },
+  {
+    "id": "x-cuentas",
+    "name": "Contas de X",
+    "type": "x",
+    "users": ["mne_pt", "ItamaratyGovBr"],
+    "solo_avisos": true,
+    "con_solo_cola": true,
+    "minutes": 720,
+    "nota": "Dos lecturas al día, para no gastar las pocas que admite el plan gratuito de Weir."
   }
 ]
