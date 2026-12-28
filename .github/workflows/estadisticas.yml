@@ -62,7 +62,7 @@ jobs:
           python-version: "3.12"
       - name: Mandar el resumen
         if: steps.hoy.outputs.hechos == '' || steps.hoy.outputs.hechos == '0'
-        run: pip install -q requests && python estadisticas.py
+        run: pip install -q -r requirements.txt && python estadisticas.py
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           SEMANAL: ${{ github.event_name == 'schedule' || inputs.semanal }}
