@@ -6,12 +6,12 @@
 <title>Bruxelas em português</title>
 <meta name="theme-color" content="#0B7A45">
 <link rel="icon" href="marca/icono.svg">
-<meta name="description" content="Sites oficiais e notícias para portugueses e brasileiros na Bélgica.">
+<meta name="description" content="Sites oficiais e notícias para as comunidades portuguesa e brasileira na Bélgica.">
 <meta name="robots" content="noindex">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(archivo.woff2) format("woff2")}
-:root{color-scheme:light;--crema:#F6EFDF;--casa:#0B7A45;--tinta:#16181D;--naranja:#F58A1F;--r:14px}
+:root{color-scheme:light;--crema:#F6EFDF;--casa:#0B7A45;--tinta:#16181D;--naranja:#F58A1F;--rojo:#D3202E;--r:14px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:#fff;color:var(--tinta);font:500 16px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -64,11 +64,13 @@ section{margin-bottom:38px}
 .grid a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;height:100%;padding:14px 18px;border-radius:var(--r);background:var(--c);color:var(--t,#fff);text-decoration:none;font-weight:700;font-size:18px;line-height:1.22;transition:background .15s}
 .grid a::after,.aviso h3 a::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--f) center/contain no-repeat;mask:var(--f) center/contain no-repeat;transition:transform .15s}
 :root{--f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 15L15 3M5 3h10v10' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E")}
-.pt{--s:color-mix(in srgb,var(--casa) 11%,#fff);--sh:color-mix(in srgb,var(--casa) 20%,#fff);--c:var(--casa);--h:color-mix(in srgb,var(--casa) 82%,#000)}.be{--c:var(--naranja);--h:#FF9C38;--t:var(--tinta)}
+.pt{--p:var(--rojo)}.br{--p:var(--casa)}.pt,.br{--s:color-mix(in srgb,var(--p) 10%,#fff);--sh:color-mix(in srgb,var(--p) 19%,#fff);--c:var(--p);--h:color-mix(in srgb,var(--p) 82%,#000)}.be{--c:var(--naranja);--h:#FF9C38;--t:var(--tinta)}
 .be li:not(:first-child) a{--c:#FDE8D0;--h:#FBDAB5}
 
 .avisos{display:grid;gap:8px}
 .aviso{position:relative;display:flex;flex-direction:column;background:var(--c);color:var(--t,#fff);border-radius:var(--r);padding:18px;transition:background .15s}
+.aviso .para{order:-1;display:flex;align-items:flex-end;justify-content:space-between;height:62px;margin:-18px -18px 16px;padding:0 18px;border-radius:var(--r) var(--r) 0 0;background:var(--crema);color:var(--c);font-weight:800;font-size:19px;line-height:1.1}
+.aviso.be .para{color:var(--tinta)}.para span{align-self:center}.para svg{flex:none;height:50px;width:auto}
 .aviso h3{margin:0 0 14px;font-weight:800;font-stretch:80%;font-size:25px;line-height:1.08;letter-spacing:-.008em}
 .aviso h3 a{text-decoration:none;display:block}
 .aviso h3 a::before{float:right;margin:3px 0 8px 14px}
@@ -106,7 +108,7 @@ time{white-space:nowrap}
 .sos h3{margin:0;font-size:17px;font-weight:700}
 .tel{display:flex;flex-direction:column;gap:18px;margin:14px 0 12px}
 /* El trámite más buscado va en color fuerte y a todo el ancho; los demás, suaves */
-.pt li:not(:first-child) a{--c:var(--s);--h:var(--sh);color:var(--casa)}
+:is(.pt,.br) li:not(:first-child) a{--c:var(--s);--h:var(--sh);color:color-mix(in srgb,var(--p) 90%,#000)}
 .invita{overflow:hidden;padding-bottom:0!important}
 .invita .aves{width:190px;margin:22px 0 0 auto}
 
@@ -121,7 +123,7 @@ footer{font-size:15px;max-width:62ch}
 @media(hover:hover){.grid a:hover,.aviso:hover{background:var(--h)}.grid a:hover::after,.aviso:hover h3 a::before{transform:translate(3px,-3px)}.panel .ig:hover,.invita .ig:hover{background:#fff}.pais button:hover{border-color:#fff}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-@media(min-width:620px){.grid,.avisos{grid-template-columns:1fr 1fr}.aviso:only-child{grid-column:1/-1}main{padding-left:28px;padding-right:28px}.pt li:first-child{grid-column:1/-1}.tel{flex-direction:row;flex-wrap:wrap;column-gap:44px}.panel{padding-left:28px;padding-right:28px}.be li:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:620px){.grid,.avisos{grid-template-columns:1fr 1fr}.aviso:only-child{grid-column:1/-1}main{padding-left:28px;padding-right:28px}:is(.pt,.br) li:first-child{grid-column:1/-1}.tel{flex-direction:row;flex-wrap:wrap;column-gap:44px}.panel{padding-left:28px;padding-right:28px}.be li:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:960px){
   body{display:grid;grid-template-columns:clamp(348px,26.5vw,480px) 1fr}
   .fijo{display:none}
@@ -184,7 +186,7 @@ footer{font-size:15px;max-width:62ch}
 <li><a href="https://bruxelas.embaixadaportugal.mne.gov.pt/pt/seccao-consular/comunidade-portuguesa/movimento-associativo">Associações portuguesas na Bélgica</a></li>
 </ul></section>
 <section data-pais="br" lang="pt-BR"><h2>Consulado-Geral do Brasil em Bruxelas</h2>
-<ul class="grid pt">
+<ul class="grid br">
 <li><a href="https://ec-bruxelas.itamaraty.gov.br/login">Agendamento no e-consular</a></li>
 <li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/passaportes">Passaportes</a></li>
 <li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/registro-civil">Registro civil: nascimento, casamento e óbito</a></li>
@@ -221,6 +223,7 @@ const el = (tag, props) => Object.assign(document.createElement(tag), props);
 // se dicen distinto en Portugal y en Brasil (data-br). Sin JavaScript se ven los dos consulados.
 const pais = document.querySelector('.pais'), textos = [...document.querySelectorAll('[data-br]')].map(e => [e, e.textContent]);
 const aves = document.getElementById('aves');
+let filtrar = () => {};   // la lista de avisos la define más abajo, cuando llegan los datos
 const poner = id => {
   document.documentElement.lang = id === 'br' ? 'pt-BR' : 'pt-PT';
   for (const b of pais.querySelectorAll('button')) b.setAttribute('aria-pressed', b.value === id);
@@ -229,6 +232,7 @@ const poner = id => {
   const tel = document.querySelector(`[data-tel=${id}]`);
   tel.parentNode.prepend(tel);
   for (const [e, texto] of textos) e.textContent = id === 'br' ? e.dataset.br : texto;
+  filtrar();
 };
 // Orden: el del enlace (#pt, #br), el elegido otra vez, el del navegador
 const delEnlace = () => /^#(pt|br)$/.test(location.hash) ? location.hash.slice(1) : '';
@@ -298,23 +302,34 @@ leer('noticias.json').then(datos => {
 // El bot escribe enlaces.json al publicar. Si no existe o falla, la sección no aparece.
 Promise.all([leer('enlaces.json'), marca]).then(([list, cuenta]) => {
   const box = document.getElementById('posts'), caja = box.querySelector('.avisos');
+  // "publico" dice a quién va dirigido: pt, br o todos. El color, el ave y el rótulo son los de la tarjeta de Instagram
+  const PUBLICO = {pt: ['pt', 'Para a comunidade portuguesa', '104 209 415 511'], br: ['br', 'Para a comunidade brasileira', '521 299 455 421'], todos: ['be', 'Para as duas comunidades', '104 209 872 511']};
   for (const x of list.filter(x => /^https?:[/][/]/.test(x.url)).slice(0, 24)) {
-    const a = el('a', {href: x.url, textContent: x.title}), h = el('h3', {}), p = el('p', {});
-    // Mismo color que la tarjeta: el de casa si la fuente es portuguesa o brasileña, naranja si es belga
-    const art = el('article', {className: 'aviso ' + (x.origin === 'be' || (!x.origin && /[.]be$|stib/.test(a.hostname)) ? 'be' : 'pt')});
+    const a = el('a', {href: x.url, textContent: x.title}), h = el('h3', {}), p = el('p', {}), para = el('p', {className: 'para'});
+    const publico = PUBLICO[x.publico] ? x.publico : 'todos', [clase, rotulo, recorte] = PUBLICO[publico];
+    const art = el('article', {className: 'aviso ' + clase});
+    art.dataset.publico = publico;
+    para.append(el('span', {textContent: rotulo}));
+    para.insertAdjacentHTML('beforeend', `<svg viewBox="${recorte}" aria-hidden="true"><image href="marca/aves.svg" x="104" y="209" width="872" height="511"/></svg>`);
     h.append(a);
     if (x.source) p.append(x.source + ', ');
     p.append(el('time', {dateTime: x.date, textContent: fecha(x.date)}));
-    art.append(h, p);
+    art.append(para, h, p);
     if (cuenta) art.append(el('a', {className: 'at', href: `https://www.instagram.com/${cuenta.slice(1)}/`, textContent: cuenta}));
     caja.append(art);
   }
-  // Se ven los 4 últimos y el resto sale con el botón
-  const old = [...caja.children].slice(4), more = document.getElementById('more');
-  old.forEach(e => e.hidden = true);
-  more.hidden = !old.length;
-  more.onclick = () => { old.forEach(e => e.hidden = false); more.hidden = true; old[0].querySelector('a').focus(); };
-  box.hidden = !caja.children.length;
+  // Salen los del país elegido y los que son para todos: los 4 últimos, y el resto con el botón
+  const more = document.getElementById('more');
+  let abierto = false;
+  filtrar = () => {
+    const suyos = [...caja.children].filter(e => { e.hidden = true; return [aves.dataset.pais, 'todos'].includes(e.dataset.publico); });
+    suyos.forEach((e, i) => e.hidden = !abierto && i > 3);
+    more.hidden = abierto || suyos.length < 5;
+    box.hidden = !suyos.length;
+    return suyos;
+  };
+  more.onclick = () => { abierto = true; filtrar()[4].querySelector('h3 a').focus(); };
+  filtrar();
 }).catch(() => {});
 }
 </script>
