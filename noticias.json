@@ -1,1 +1,35 @@
-[]
+[
+ {
+  "date": "2026-12-28",
+  "news": [
+   {
+    "title": "Autocarros e elétricos ficam mais caros a partir de 1 de fevereiro: os preços dos bilhetes e dos passes para maiores de 65 anos aumentam, mas os passes mensais mantêm-se inalterados",
+    "text": "A partir de fevereiro, os autocarros e os elétricos na Flandres voltarão a ficar um pouco mais caros na maioria dos casos.",
+    "source": "VRT NWS",
+    "lang": "nl",
+    "url": "https://vrtnws.be/p.oLqA9jXG6"
+   },
+   {
+    "title": "Diegem Cross está pronto para a 50.ª edição, com o \"ídolo\" Wout Van Aert na linha de partida: \"A venda de bilhetes está a correr a todo o vapor\"",
+    "text": "Diegem (Machelen) prepara-se para a corrida de cross noturna de quarta-feira, um evento tradicional no final do ano.",
+    "source": "VRT NWS",
+    "lang": "nl",
+    "url": "https://vrtnws.be/p.w70dMY98J"
+   },
+   {
+    "title": "Como a Bélgica eliminou 1 763 municípios de uma só vez",
+    "text": "Há cinquenta anos, uma fusão forçada redesenhou o mapa local do país da noite para o dia, apesar dos protestos, da resistência política e das consequências duradouras que ainda hoje são visíveis.",
+    "source": "The Brussels Times",
+    "lang": "en",
+    "url": "https://www.brusselstimes.com/belgium/2466114/how-belgium-wiped-out-1763-communes-in-one-fell-sweep/"
+   },
+   {
+    "title": "Bruxelas contará com uma comissária regional para as drogas a partir de 1 de janeiro de 2027",
+    "text": "Esta nova função foi proposta no início do ano no acordo do Governo de Bruxelas.",
+    "source": "RTBF",
+    "lang": "fr",
+    "url": "https://www.rtbf.be/article/bruxelles-disposera-d-une-commissaire-regionale-aux-drogues-des-le-1er-janvier-2027-11835130"
+   }
+  ]
+ }
+]

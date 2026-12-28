@@ -1,45 +1,7 @@
 {
  "offset": 817177132,
  "seen": {},
- "pending": {
-  "resumen-2026-12-28": {
-   "caption": "Notícias de hoje em Bruxelas e na Bélgica, 28 de dezembro\n\nAutocarros e elétricos ficam mais caros a partir de 1 de fevereiro: os preços dos bilhetes e dos passes para maiores de 65 anos aumentam, mas os passes mensais mantêm-se inalterados\nA partir de fevereiro, os autocarros e os elétricos na Flandres voltarão a ficar um pouco mais caros na maioria dos casos.\nVRT NWS: https://vrtnws.be/p.oLqA9jXG6\n\nDiegem Cross está pronto para a 50.ª edição, com o \"ídolo\" Wout Van Aert na linha de partida: \"A venda de bilhetes está a correr a todo o vapor\"\nDiegem (Machelen) prepara-se para a corrida de cross noturna de quarta-feira, um evento tradicional no final do ano.\nVRT NWS: https://vrtnws.be/p.w70dMY98J\n\nComo a Bélgica eliminou 1 763 municípios de uma só vez\nHá cinquenta anos, uma fusão forçada redesenhou o mapa local do país da noite para o dia, apesar dos protestos, da resistência política e das consequências duradouras que ainda hoje são visíveis.\nThe Brussels Times: https://www.brusselstimes.com/belgium/2466114/how-belgium-wiped-out-1763-communes-in-one-fell-sweep/\n\nBruxelas contará com uma comissária regional para as drogas a partir de 1 de janeiro de 2027\nEsta nova função foi proposta no início do ano no acordo do Governo de Bruxelas.\nRTBF: https://www.rtbf.be/article/bruxelles-disposera-d-une-commissaire-regionale-aux-drogues-des-le-1er-janvier-2027-11835130\n\nLink de cada notícia na bio.\nTítulos e frases traduzidos automaticamente. O texto válido é o original.\n\nConta não oficial.\n\n#portuguesnabelgica #belgica #bruxelas #bruxelles #brussels",
-   "date": "2026-12-28",
-   "digest": [
-    {
-     "title": "Autocarros e elétricos ficam mais caros a partir de 1 de fevereiro: os preços dos bilhetes e dos passes para maiores de 65 anos aumentam, mas os passes mensais mantêm-se inalterados",
-     "text": "A partir de fevereiro, os autocarros e os elétricos na Flandres voltarão a ficar um pouco mais caros na maioria dos casos.",
-     "source": "VRT NWS",
-     "lang": "nl",
-     "url": "https://vrtnws.be/p.oLqA9jXG6"
-    },
-    {
-     "title": "Diegem Cross está pronto para a 50.ª edição, com o \"ídolo\" Wout Van Aert na linha de partida: \"A venda de bilhetes está a correr a todo o vapor\"",
-     "text": "Diegem (Machelen) prepara-se para a corrida de cross noturna de quarta-feira, um evento tradicional no final do ano.",
-     "source": "VRT NWS",
-     "lang": "nl",
-     "url": "https://vrtnws.be/p.w70dMY98J"
-    },
-    {
-     "title": "Como a Bélgica eliminou 1 763 municípios de uma só vez",
-     "text": "Há cinquenta anos, uma fusão forçada redesenhou o mapa local do país da noite para o dia, apesar dos protestos, da resistência política e das consequências duradouras que ainda hoje são visíveis.",
-     "source": "The Brussels Times",
-     "lang": "en",
-     "url": "https://www.brusselstimes.com/belgium/2466114/how-belgium-wiped-out-1763-communes-in-one-fell-sweep/"
-    },
-    {
-     "title": "Bruxelas contará com uma comissária regional para as drogas a partir de 1 de janeiro de 2027",
-     "text": "Esta nova função foi proposta no início do ano no acordo do Governo de Bruxelas.",
-     "source": "RTBF",
-     "lang": "fr",
-     "url": "https://www.rtbf.be/article/bruxelles-disposera-d-une-commissaire-regionale-aux-drogues-des-le-1er-janvier-2027-11835130"
-    }
-   ],
-   "message_id": 29,
-   "auto_at": "2026-12-28T21:00:00+01:00",
-   "creation_id": "18202721029401219"
-  }
- },
+ "pending": {},
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
@@ -51,7 +13,8 @@
   "cola-prova-de-vida-portugal",
   "cola-antes-de-mais-nada",
   "cola-fontes",
-  "cola-capa"
+  "cola-capa",
+  "resumen-2026-12-28"
  ],
  "queue_done": [
   "cola-passagem-de-ano-stib",
