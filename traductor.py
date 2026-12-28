@@ -28,7 +28,7 @@ Brussels Hoofdstedelijk Gewest|Brussels Airport|Brussels Airlines|Brussels South
 Conseil d['’]État|Raad van State|Council of State|Cour constitutionnelle|Grondwettelijk Hof|Constitutional Court
 Cour des comptes|Rekenhof|Court of Audit(?:ors)?|Parlement bruxellois|Brussels Parlement|Brussels Parliament
 Office des [ÉE]trangers|Dienst Vreemdelingenzaken|Immigration Office|Ligue des familles|Gezinsbond
-Centre de crise(?: national)?|Nationaal Crisiscentrum|National Crisis Cent(?:re|er)|De Lijn|Bruxelles Environnement
+Centre de [Cc]rise(?: [Nn]ational)?|Nationaal Crisiscentrum|National Crisis Cent(?:re|er)|De Lijn|Bruxelles Environnement
 Leefmilieu Brussel|Bruxelles Mobilité|Brussel Mobiliteit|Brussels Mobility|Bruxelles Propreté|Net Brussel
 Gare (?:Centrale|du Nord|du Midi)|Brussel-(?:Zuid|Noord|Centraal|Stad)|Bruxelles-(?:Midi|Nord|Central|Ville|Capitale)(?:-[A-Z][\w-]*)?
 Quartier européen|Europese Wijk|European Quarter""".replace("\n", "|")
