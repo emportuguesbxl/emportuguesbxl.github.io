@@ -715,6 +715,7 @@ BELGIAN_X = re.compile(r"stib|mivb|sncb|nmbs|infrabel|belg|brux|bruss|bxl|be$", 
 CAPTION_MAX = 2200      # límite de Instagram
 TRANSLATE_TRIES = 6     # arranques en los que se vuelve a probar un tweet sin traducir
 X_MINUTES = 150         # entre dos lecturas de las cuentas de X. Weir atiende antes las cinco primeras del día
+X_LIMIT = 50            # tweets que se piden de una vez
 X_MAX_DAYS = 2          # no propone tweets más antiguos
 X_DOWN_HOURS = 12       # tiempo sin poder leerlas antes de avisar
 
@@ -884,8 +885,9 @@ def tweet_caption(tweet, translation, extra):
     return cut_text("\n\n".join(blocks), CAPTION_MAX - len(end)) + end
 
 
-def propose_tweet(state, tweet, extra="", keep_language=False):
-    """Hace la tarjeta de un tweet y la propone en Telegram, con el mismo plazo que los demás avisos."""
+def propose_tweet(state, tweet, extra="", keep_language=False, ask=""):
+    """Hace la tarjeta de un tweet y la propone en Telegram, con el mismo plazo que los demás avisos.
+    Con ask no tiene plazo: pregunta eso y solo sale con el botón."""
     tid, lang = tweet["id"], tweet["lang"] or "und"
     translated = card_text = ""
     foreign = lang not in ("pt", "und", "zxx", "art") and not lang.startswith("q") and tweet["text"]
@@ -908,6 +910,8 @@ def propose_tweet(state, tweet, extra="", keep_language=False):
     item = {"caption": tweet_caption(tweet, translated, extra), "tweet": tid,
             "link": [title, link, f"@{tweet['user']} no X", where], "date": date.today().isoformat(),
             "publico": public}
+    if ask:
+        item.update(manual=True, ask=ask)
     old = state["pending"].get(tid)
     send_proposal(state, tid, item)
     if old:   # lo has mandado otra vez, quizá con otro texto: vale la última
@@ -985,7 +989,7 @@ def x_turn(state, src):
         return False
     if is_quiet() or time.time() < state.get("x_next", 0):
         return False
-    state["x_next"] = int(time.time()) + X_MINUTES * 60
+    state["x_next"] = int(time.time()) + src.get("minutes", X_MINUTES) * 60
     return True
 
 
@@ -993,7 +997,7 @@ def fetch_x(src, since=None):
     """Tweets nuevos de las cuentas vigiladas, leídos con Weir (weirapp.io), un servicio no oficial.
     De aquí solo sale el número del tweet: el texto y el autor los da después X. Sin retuits ni respuestas.
     Cada consulta cuesta 1 crédito más 1 por tweet, y el plan gratuito da 2.000 al mes."""
-    body = {"fromUsers": src["users"], "onlyOriginal": True, "sort": "latest", "limit": 25}
+    body = {"fromUsers": src["users"], "onlyOriginal": True, "sort": "latest", "limit": X_LIMIT}
     if since:
         body["sinceId"] = since
     r = requests.post("https://api.weirapp.io/v1/x/search", json=body, timeout=30,
@@ -1010,6 +1014,27 @@ def fetch_x(src, since=None):
         if is_watched(src, user) and not post.get("inReplyToId") and not post.get("retweetedPost"):
             items.append({"title": post["text"], "link": f"https://x.com/{user}/status/{post['id']}"})
     return items
+
+
+# Un aviso consular lo es por sí solo. Lo demás tiene que hablar de los ciudadanos y decirles qué hacer.
+NOTICE_X = re.compile(
+    r"alertas? (?:consular|de viage[mn])|avisos? (?:consular|aos? viajantes?)|conselhos? aos viajantes"
+    r"|reparti(?:ção|ções) consular|plant(?:ão|ões) consular|emerg[êe]ncias? consular|grupos? de crises?|portal consular|e-consular"
+    r"|(?:servi[çc]os?|atendimento|assist[êe]ncia|apoio|setor|registr?o|inscri[çc][ãa]o) consular"
+    r"|(?:n[ãa]o recomenda|desaconselha)\w*[^.!?]{0,60}(?:viage[mn]|viajar|desloca[çc])"
+    r"|passaportes?\b|cart(?:ão|ões) de cidad[ãa]o|recenseamento|t[íi]tulo de eleitor|voto no (?:exterior|estrangeiro)", re.I)
+PEOPLE_X = re.compile(
+    r"\b(?:brasileir[oa]s|portugues[ea]s|viajantes)\b|cidad[ãa]os? nacionais|comunidades? (?:brasileira|portuguesa)", re.I)
+ADVICE_X = re.compile(
+    r"\b(?:devem|deverão|recomenda(?:-se|mos)?|aconselha(?:-se|mos)?|orienta(?:-se|mos)?|evitem|contact(?:em|ar)|contatar"
+    r"|entrem em contat?o|mant(?:er|enham) (?:o )?contat?o|telefones?|whatsapp|inscrevam-se|registem-se|registrem-se"
+    r"|repatriamento|repatria[çc][ãa]o|voos? de regresso)\b", re.I)
+
+
+def is_notice(text):
+    """True si el tweet es un aviso para los ciudadanos y no una reunión, un pésame o una nota diplomática."""
+    text = URL_RE.sub("", text)
+    return bool(NOTICE_X.search(text) or PEOPLE_X.search(text) and ADVICE_X.search(text))
 
 
 def x_mark_read(state, items):
@@ -1067,7 +1092,7 @@ def propose_from_x(src, item, state):
     if already_notified(tweet, state):
         print(f"[{src['id']}] ya salió como aviso: {item['link']}")
         return False
-    propose_tweet(state, tweet)
+    propose_tweet(state, tweet, ask=X_ASK if marca.SOLO_COLA else "")
     return True
 
 
@@ -1402,6 +1427,7 @@ def auto_time(state, when, urgent=False):
 
 DRILL_ASK = ("Puede ser un simulacro o una prueba, o no se ha podido leer el comunicado. "
              "No se publicará sola. ¿Es real? Si lo es, pulsa Publicar.")
+X_ASK = "Tweet de una cuenta vigilada. No se publicará solo: si quieres que salga, pulsa Publicar."
 
 
 def send_proposal(state, pid, item, auto_at=None):
@@ -1413,7 +1439,7 @@ def send_proposal(state, pid, item, auto_at=None):
     local = auto_at.astimezone(TIMEZONE)
     when = (f"Se publicará sola el {local.day}/{local.month} a partir de las {local:%H:%M} "
             "si no la descartas.")
-    text = f"{DRILL_ASK if item.get('manual') else when}\n\n{item['caption']}"
+    text = f"{item.get('ask', DRILL_ASK) if item.get('manual') else when}\n\n{item['caption']}"
     keyboard = {"inline_keyboard": [[
         {"text": "✅ Publicar ya", "callback_data": f"ok:{pid}"},
         {"text": "❌ Descartar", "callback_data": f"no:{pid}"},
@@ -1429,10 +1455,11 @@ def send_proposal(state, pid, item, auto_at=None):
 
 
 def check_sources(state):
-    """Propone las novedades. Devuelve los avisos que cada fuente muestra ahora: {fuente: enlaces}."""
+    """Propone las novedades. Devuelve los avisos que cada fuente muestra ahora: {fuente: enlaces}.
+    Con "solo_cola" en marca.json, solo mira las fuentes que llevan "con_solo_cola"."""
     proposals, live = 0, {}
     for src in SOURCES:
-        if not src.get("enabled", True):
+        if not src.get("enabled", True) or marca.SOLO_COLA and not src.get("con_solo_cola"):
             continue
         if src["type"] == "x" and not x_turn(state, src):
             continue
@@ -1450,6 +1477,10 @@ def check_sources(state):
         if src["type"] == "x":
             x_health(state, src)
         live[src["id"]] = {i["link"] for i in items}
+        fetched = items
+        if src.get("solo_avisos"):
+            items = [i for i in items if is_notice(i["title"])]
+            print(f"[{src['id']}] {len(fetched)} tweets nuevos, {len(items)} con avisos")
 
         keywords = [k.lower() for k in src.get("keywords", [])]
         if keywords and src["type"] != "stib":   # la STIB ya filtra dentro de fetch_stib
@@ -1464,7 +1495,7 @@ def check_sources(state):
             state["seen"][src["id"]] = [i["link"] for i in items][-500:]
             print(f"[{src['id']}] inicializada con {len(items)} elementos")
             if src["type"] == "x":
-                x_mark_read(state, items)
+                x_mark_read(state, fetched)
             continue
 
         last = state["last"].get(src["id"])
@@ -1492,7 +1523,7 @@ def check_sources(state):
             seen_set.add(item["link"])
         state["seen"][src["id"]] = seen[-500:]
         if src["type"] == "x" and all(i["link"] in seen_set for i in items):
-            x_mark_read(state, items)
+            x_mark_read(state, fetched)
     return live
 
 
@@ -1798,7 +1829,7 @@ def main():
     read_all_updates(state)
     purge_pending(state)
     retry_tweets(state)
-    live = {} if marca.SOLO_COLA else check_sources(state)
+    live = check_sources(state)
     announce_pending(state)
     save_and_push(state, "fuentes revisadas")
     if not auto_publish(state, live, limit):   # si acaba de salir un aviso, la cola espera al próximo arranque

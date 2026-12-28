@@ -47,6 +47,9 @@ def main():
         if not src.get("enabled", True):
             print(f"[{src['id']}] apagada")
             continue
+        if src["type"] == "x":   # gastaría una de las pocas lecturas gratuitas del día
+            print(f"[{src['id']}] no se prueba aquí")
+            continue
         try:
             items = {"rss": bot.fetch_rss, "stib": bot.fetch_stib}.get(src["type"], bot.fetch_page)(src)
             print(f"[{src['id']}] {len(items)} elementos", flush=True)
