@@ -1,7 +1,20 @@
 {
  "offset": 817177132,
  "seen": {},
- "pending": {},
+ "pending": {
+  "cola-correcao-de-lijn": {
+   "caption": "Para quem fala português. Correção: a subida de preços de 1 de fevereiro de 2027 é da De Lijn, a empresa de transportes da Flandres. No resumo de 28 de dezembro, o título não o dizia. A notícia não fala da STIB, a empresa de Bruxelas. Fonte: VRT NWS. Link na bio.\n\n#portuguesnabelgica #belgica #bruxelas #bruxelles #brussels",
+   "date": "2026-12-29",
+   "queue": true,
+   "publico": "todos",
+   "link": [
+    "Correção: os preços que sobem são os da De Lijn, na Flandres",
+    "https://vrtnws.be/p.oLqA9jXG6",
+    "VRT NWS"
+   ],
+   "creation_id": "18202813621401219"
+  }
+ },
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
