@@ -254,7 +254,9 @@
   "vol",
   "diefstal*",
   "drug*",
-  "drogue*"
+  "drogue*",
+  "overlast",
+  "nuisance*"
  ],
  "origen": [
   "migrant*",
@@ -296,6 +298,63 @@
   "portugais*",
   "portuguese",
   "portugees*",
-  "portugese"
- ]
+  "portugese",
+  "dakloz*",
+  "thuisloz*",
+  "sans-abri*",
+  "homeless",
+  "rough sleeper*"
+ ],
+ "ambito": {
+  "empresas": {
+   "De Lijn, na Flandres": [
+    "de lijn"
+   ],
+   "TEC, na Valónia": [
+    "tec",
+    "letec"
+   ],
+   "STIB, em Bruxelas": [
+    "stib",
+    "mivb"
+   ],
+   "SNCB": [
+    "sncb",
+    "nmbs"
+   ]
+  },
+  "regiones": {
+   "Na Flandres": [
+    "vlaanderen",
+    "vlaams*",
+    "flanders",
+    "flemish",
+    "flandre",
+    "flamand*"
+   ],
+   "Na Valónia": [
+    "wallonië",
+    "waals*",
+    "wallonia",
+    "walloon*",
+    "wallonie",
+    "wallon*"
+   ]
+  },
+  "sin_etiqueta": [
+   "brussel*",
+   "bruxell*",
+   "belg*"
+  ],
+  "dudosas": [
+   "bus",
+   "tram",
+   "metro",
+   "métro",
+   "public transport",
+   "openbaar vervoer",
+   "transports publics",
+   "transports en commun"
+  ]
+ }
 }
