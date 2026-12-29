@@ -1,8 +1,28 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "reviewed": [
-  "https://vrtnws.be/p.oLqA9jXG6"
+  "https://vrtnws.be/p.Yb5W1y3lD",
+  "https://www.rtbf.be/article/utilisation-d-armes-a-letalite-reduite-l-autorisation-n-a-pas-ete-donnee-le-preavis-de-greve-est-leve-11835677",
+  "https://vrtnws.be/p.M9mllpVKp",
+  "https://www.rtbf.be/article/bruxelles-la-police-des-chemins-de-fer-equipee-de-bodycams-dans-le-cadre-d-un-projet-pilote-11835638"
  ],
- "changes": {},
- "remove": {}
+ "remove": {},
+ "changes": {
+  "https://vrtnws.be/p.Yb5W1y3lD": {
+   "title": "Limburgo, na Flandres: fogo de artifício proibido em todos os municípios da zona policial CARMA",
+   "text": "A proibição geral aplica-se a partir deste ano. A polícia lança uma campanha para alertar pais, mães e jovens para os perigos."
+  },
+  "https://www.rtbf.be/article/utilisation-d-armes-a-letalite-reduite-l-autorisation-n-a-pas-ete-donnee-le-preavis-de-greve-est-leve-11835677": {
+   "title": "Sindicatos da polícia retiram o pré-aviso de greve para a semana do Ano Novo",
+   "text": "As armas de «letalidade reduzida», que disparam bolas de pimenta, não foram autorizadas para a noite de 31 de dezembro."
+  },
+  "https://vrtnws.be/p.M9mllpVKp": {
+   "title": "Aeroporto de Charleroi: libertado sob condições o condutor que avançou contra uma ação de sindicatos da polícia",
+   "text": "Aconteceu ontem, num bloqueio organizado pelos sindicatos, e houve pessoas feridas."
+  },
+  "https://www.rtbf.be/article/bruxelles-la-police-des-chemins-de-fer-equipee-de-bodycams-dans-le-cadre-d-un-projet-pilote-11835638": {
+   "title": "Bruxelas: a polícia ferroviária testa câmaras corporais num projeto-piloto",
+   "text": "As primeiras patrulhas usam-nas desde 22 de dezembro. As câmaras não gravam em contínuo."
+  }
+ }
 }
