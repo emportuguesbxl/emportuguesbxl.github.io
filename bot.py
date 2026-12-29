@@ -484,6 +484,11 @@ def story_text(caption):
 def render_story(post, out_jpg):
     """Story vertical (9:16) de una publicación del feed."""
     caption = post.get("caption") or ""
+    ready = next((IMG_DIR / f"{x['id']}-story.jpg" for x in read_queue_file().get("publicaciones", [])
+                  if publico.sin_hashtags(x["texto"]).strip() == publico.sin_hashtags(caption).strip()), None)
+    if ready and ready.exists():   # la cola puede traer su story ya hecha
+        out_jpg.write_bytes(ready.read_bytes())
+        return
     text = story_text(caption)
     if text:
         title, source, details, public = text
