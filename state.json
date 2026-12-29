@@ -1,6 +1,10 @@
 {
  "offset": 817177132,
- "seen": {},
+ "seen": {
+  "x-cuentas": [
+   "https://x.com/mne_pt/status/2137524790067925341"
+  ]
+ },
  "pending": {},
  "titles": {},
  "published": [
@@ -60,10 +64,8 @@
  ],
  "story_jobs": {},
  "queue_last": "2026-12-29T10:27:33+00:00",
- "x_next": 1798566160,
- "x_error": {
-  "since": 1798479266,
-  "told": true
- },
- "digest_last": "2026-12-28"
+ "x_next": 1798610887,
+ "x_error": null,
+ "digest_last": "2026-12-28",
+ "x_since": "2137971377072414778"
 }
