@@ -5,7 +5,62 @@
    "https://x.com/mne_pt/status/2137524790067925341"
   ]
  },
- "pending": {},
+ "pending": {
+  "resumen-2026-12-29": {
+   "caption": "Notícias de hoje em Bruxelas e na Bélgica, 29 de dezembro\n\nProibição de fogos de artifício na zona policial CARMA: a polícia alerta pais e jovens para os perigos\nA partir deste ano, aplica-se uma proibição geral de fogos de artifício em todos os municípios da zona policial CARMA.\nVRT NWS: https://vrtnws.be/p.Yb5W1y3lD\n\nUtilização de armas «de letalidade reduzida»: a autorização não foi concedida, o pré-aviso de greve foi levantado\nO pré-aviso de greve apresentado pelos sindicatos para eventuais ações na semana do Ano Novo foi levantado.\nRTBF: https://www.rtbf.be/article/utilisation-d-armes-a-letalite-reduite-l-autorisation-n-a-pas-ete-donnee-le-preavis-de-greve-est-leve-11835677\n\nO condutor que se deparou com uma manifestação dos sindicatos da polícia no aeroporto de Charleroi foi libertado sob condições\nO condutor que ontem embateu num bloqueio organizado pelos sindicatos da polícia junto ao aeroporto de Charleroi, ferindo duas pessoas, foi libertado sob condições.\nVRT NWS: https://vrtnws.be/p.M9mllpVKp\n\nBruxelas: a polícia ferroviária equipada com câmaras corporais no âmbito de um projeto-piloto\nRTBF: https://www.rtbf.be/article/bruxelles-la-police-des-chemins-de-fer-equipee-de-bodycams-dans-le-cadre-d-un-projet-pilote-11835638\n\nLink de cada notícia na bio.\nTítulos e frases traduzidos automaticamente. O texto válido é o original.\n\nConta não oficial.\n\n#portuguesnabelgica #belgica #bruxelas #bruxelles #brussels",
+   "date": "2026-12-29",
+   "digest": [
+    {
+     "title": "Proibição de fogos de artifício na zona policial CARMA: a polícia alerta pais e jovens para os perigos",
+     "text": "A partir deste ano, aplica-se uma proibição geral de fogos de artifício em todos os municípios da zona policial CARMA.",
+     "source": "VRT NWS",
+     "lang": "nl",
+     "url": "https://vrtnws.be/p.Yb5W1y3lD"
+    },
+    {
+     "title": "Utilização de armas «de letalidade reduzida»: a autorização não foi concedida, o pré-aviso de greve foi levantado",
+     "text": "O pré-aviso de greve apresentado pelos sindicatos para eventuais ações na semana do Ano Novo foi levantado.",
+     "source": "RTBF",
+     "lang": "fr",
+     "url": "https://www.rtbf.be/article/utilisation-d-armes-a-letalite-reduite-l-autorisation-n-a-pas-ete-donnee-le-preavis-de-greve-est-leve-11835677"
+    },
+    {
+     "title": "O condutor que se deparou com uma manifestação dos sindicatos da polícia no aeroporto de Charleroi foi libertado sob condições",
+     "text": "O condutor que ontem embateu num bloqueio organizado pelos sindicatos da polícia junto ao aeroporto de Charleroi, ferindo duas pessoas, foi libertado sob condições.",
+     "source": "VRT NWS",
+     "lang": "nl",
+     "url": "https://vrtnws.be/p.M9mllpVKp"
+    },
+    {
+     "title": "Bruxelas: a polícia ferroviária equipada com câmaras corporais no âmbito de um projeto-piloto",
+     "text": "",
+     "source": "RTBF",
+     "lang": "fr",
+     "url": "https://www.rtbf.be/article/bruxelles-la-police-des-chemins-de-fer-equipee-de-bodycams-dans-le-cadre-d-un-projet-pilote-11835638"
+    }
+   ],
+   "original": {
+    "https://vrtnws.be/p.Yb5W1y3lD": {
+     "title": "Vuurwerkverbod in politiezone CARMA: politie spreekt ouders en jongeren aan op gevaren",
+     "lead": "Vanaf dit jaar geldt in alle gemeenten van politiezone CARMA een algemeen vuurwerkverbod. De afgelopen jaren stapten steeds meer Limburgse gemeenten over op een vuurwerkverbod. CARMA lanceert nu een campagne op sociale media, waarin ze ouders en jongeren aanspreekt om hen te waarschuwen voor de gevaren van vuurwerk."
+    },
+    "https://www.rtbf.be/article/utilisation-d-armes-a-letalite-reduite-l-autorisation-n-a-pas-ete-donnee-le-preavis-de-greve-est-leve-11835677": {
+     "title": "Utilisation d’armes \"à létalité réduite\" : l’autorisation n'a pas été donnée, le préavis de grève est levé",
+     "lead": "Le préavis de grève déposé par les syndicats pour d’éventuelles actions la semaine du Nouvel An est levé. En..."
+    },
+    "https://vrtnws.be/p.M9mllpVKp": {
+     "title": "Bestuurder die inreed op actie van politievakbonden bij luchthaven van Charleroi, is vrijgelaten onder voorwaarden",
+     "lead": "De bestuurder die gisteren inreed op een filterblokkade van de politievakbonden bij de luchthaven van Charleroi en daarbij 2 personen verwondde, is vrijgelaten onder voorwaarden. Hij werd voorgeleid bij de onderzoeksrechter voor poging tot doodslag."
+    },
+    "https://www.rtbf.be/article/bruxelles-la-police-des-chemins-de-fer-equipee-de-bodycams-dans-le-cadre-d-un-projet-pilote-11835638": {
+     "title": "Bruxelles : la police des chemins de fer équipée de bodycams dans le cadre d’un projet pilote",
+     "lead": "Cette première phase permettra d'évaluer l'utilisation des caméras en conditions réelles et de confirmer le bon..."
+    }
+   },
+   "message_id": 36,
+   "auto_at": "2026-12-29T21:00:00+01:00"
+  }
+ },
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
@@ -66,6 +121,6 @@
  "queue_last": "2026-12-29T10:27:33+00:00",
  "x_next": 1798610887,
  "x_error": null,
- "digest_last": "2026-12-28",
+ "digest_last": "2026-12-29",
  "x_since": "2137971377072414778"
 }
