@@ -1,28 +1,26 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "reviewed": [
-  "https://vrtnws.be/p.Yb5W1y3lD",
-  "https://www.rtbf.be/article/utilisation-d-armes-a-letalite-reduite-l-autorisation-n-a-pas-ete-donnee-le-preavis-de-greve-est-leve-11835677",
-  "https://vrtnws.be/p.M9mllpVKp",
-  "https://www.rtbf.be/article/bruxelles-la-police-des-chemins-de-fer-equipee-de-bodycams-dans-le-cadre-d-un-projet-pilote-11835638"
+  "https://vrtnws.be/p.dLR0D5m5e",
+  "https://vrtnws.be/p.VLNwDlny6",
+  "https://www.brusselstimes.com/belgium/2467465/belgian-prison-staff-may-strike-again-over-safety-and-shortages/",
+  "https://www.rtbf.be/article/bruxelles-certains-convois-de-pompiers-seront-escortes-par-la-police-lors-du-nouvel-an-11835888"
  ],
- "remove": {},
+ "remove": {
+  "https://vrtnws.be/p.VLNwDlny6": "une un delito con el origen de una persona"
+ },
  "changes": {
-  "https://vrtnws.be/p.Yb5W1y3lD": {
-   "title": "Limburgo, na Flandres: fogo de artifício proibido em todos os municípios da zona policial CARMA",
-   "text": "A proibição geral aplica-se a partir deste ano. A polícia lança uma campanha para alertar pais, mães e jovens para os perigos."
+  "https://vrtnws.be/p.dLR0D5m5e": {
+   "title": "STIB, em Bruxelas: bilhetes e passes mensais e anuais ficam mais caros a 1 de fevereiro de 2027",
+   "text": "O preço dos passes reduzidos para jovens e seniores não muda, confirma a empresa."
   },
-  "https://www.rtbf.be/article/utilisation-d-armes-a-letalite-reduite-l-autorisation-n-a-pas-ete-donnee-le-preavis-de-greve-est-leve-11835677": {
-   "title": "Sindicatos da polícia retiram o pré-aviso de greve para a semana do Ano Novo",
-   "text": "As armas de «letalidade reduzida», que disparam bolas de pimenta, não foram autorizadas para a noite de 31 de dezembro."
+  "https://www.brusselstimes.com/belgium/2467465/belgian-prison-staff-may-strike-again-over-safety-and-shortages/": {
+   "title": "Prisões belgas: o pessoal poderá voltar a fazer greve por falta de segurança e de meios",
+   "text": "Os sindicatos decidem depois de analisarem novos dados sobre o pessoal, no início de janeiro."
   },
-  "https://vrtnws.be/p.M9mllpVKp": {
-   "title": "Aeroporto de Charleroi: libertado sob condições o condutor que avançou contra uma ação de sindicatos da polícia",
-   "text": "Aconteceu ontem, num bloqueio organizado pelos sindicatos, e houve pessoas feridas."
-  },
-  "https://www.rtbf.be/article/bruxelles-la-police-des-chemins-de-fer-equipee-de-bodycams-dans-le-cadre-d-un-projet-pilote-11835638": {
-   "title": "Bruxelas: a polícia ferroviária testa câmaras corporais num projeto-piloto",
-   "text": "As primeiras patrulhas usam-nas desde 22 de dezembro. As câmaras não gravam em contínuo."
+  "https://www.rtbf.be/article/bruxelles-certains-convois-de-pompiers-seront-escortes-par-la-police-lors-du-nouvel-an-11835888": {
+   "title": "Bruxelas: a polícia vai escoltar algumas equipas de bombeiros e ambulâncias na noite de passagem de ano",
+   "text": "O objetivo é evitar que sejam vítimas de violência."
   }
  }
 }
