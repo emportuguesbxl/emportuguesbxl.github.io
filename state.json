@@ -5,58 +5,7 @@
    "https://x.com/mne_pt/status/2137524790067925341"
   ]
  },
- "pending": {
-  "resumen-2026-12-30": {
-   "caption": "Notícias de hoje em Bruxelas e na Bélgica, 30 de dezembro\n\nSTIB, em Bruxelas: bilhetes e passes mensais e anuais ficam mais caros a 1 de fevereiro de 2027\nO preço dos passes reduzidos para jovens e seniores não muda, confirma a empresa.\nVRT NWS: https://vrtnws.be/p.dLR0D5m5e\n\nPrisões belgas: o pessoal poderá voltar a fazer greve por falta de segurança e de meios\nOs sindicatos decidem depois de analisarem novos dados sobre o pessoal, no início de janeiro.\nThe Brussels Times: https://www.brusselstimes.com/belgium/2467465/belgian-prison-staff-may-strike-again-over-safety-and-shortages/\n\nBruxelas: a polícia vai escoltar algumas equipas de bombeiros e ambulâncias na noite de passagem de ano\nO objetivo é evitar que sejam vítimas de violência.\nRTBF: https://www.rtbf.be/article/bruxelles-certains-convois-de-pompiers-seront-escortes-par-la-police-lors-du-nouvel-an-11835888\n\nLink de cada notícia na bio.\nTítulos e frases traduzidos automaticamente. O texto válido é o original.\n\nConta não oficial.\n\n#portuguesnabelgica #belgica #bruxelas #bruxelles #brussels",
-   "date": "2026-12-30",
-   "digest": [
-    {
-     "title": "STIB, em Bruxelas: bilhetes e passes mensais e anuais ficam mais caros a 1 de fevereiro de 2027",
-     "text": "O preço dos passes reduzidos para jovens e seniores não muda, confirma a empresa.",
-     "source": "VRT NWS",
-     "lang": "nl",
-     "url": "https://vrtnws.be/p.dLR0D5m5e"
-    },
-    {
-     "title": "Prisões belgas: o pessoal poderá voltar a fazer greve por falta de segurança e de meios",
-     "text": "Os sindicatos decidem depois de analisarem novos dados sobre o pessoal, no início de janeiro.",
-     "source": "The Brussels Times",
-     "lang": "en",
-     "url": "https://www.brusselstimes.com/belgium/2467465/belgian-prison-staff-may-strike-again-over-safety-and-shortages/"
-    },
-    {
-     "title": "Bruxelas: a polícia vai escoltar algumas equipas de bombeiros e ambulâncias na noite de passagem de ano",
-     "text": "O objetivo é evitar que sejam vítimas de violência.",
-     "source": "RTBF",
-     "lang": "fr",
-     "url": "https://www.rtbf.be/article/bruxelles-certains-convois-de-pompiers-seront-escortes-par-la-police-lors-du-nouvel-an-11835888"
-    }
-   ],
-   "original": {
-    "https://vrtnws.be/p.dLR0D5m5e": {
-     "title": "Tarieven bij Brusselse vervoersmaatschappij MIVB stijgen op 1 februari",
-     "lead": "Vanaf 1 februari 2027 stijgen de tarieven van de Brusselse vervoersmaatschappij MIVB. Zowel individuele tickets als maand- en jaarabonnementen worden duurder. De prijs van de voordelige abonnementen voor jongeren en senioren blijft gelijk. Dat bevestigt de MIVB. De prijsverhoging was al aangekondigd naar aanleiding van de begroting van het Brussels Gewest en is dus het gevolg van een politieke beslissing van de Brusselse regering."
-    },
-    "https://vrtnws.be/p.VLNwDlny6": {
-     "title": "31 kilo drugs in koffer vol 'chocolade' op luchthaven: studente uit Leuven vrijgesproken als drugskoerier",
-     "lead": "Een Vietnamese studente uit Leuven is door de Brusselse correctionele rechtbank vrijgesproken voor drugsfeiten. Ze werd betrapt op de luchthaven van Zaventem met 31 kilogram drugs in haar koffer, maar dacht zelf dat het om chocolade ging. In VRT NWS Pano vertelde ze vorige maand hoe ze nietsvermoedend werd ingeschakeld als drugskoerier."
-    },
-    "https://www.brusselstimes.com/belgium/2467465/belgian-prison-staff-may-strike-again-over-safety-and-shortages/": {
-     "title": "Belgian prison staff may strike again over safety and shortages",
-     "lead": "As of 21 December, Belgian prisons were holding 13,310 inmates for 10,835 places, according to the socialist trade union ACOD/CGSP."
-    },
-    "https://www.rtbf.be/article/bruxelles-certains-convois-de-pompiers-seront-escortes-par-la-police-lors-du-nouvel-an-11835888": {
-     "title": "Bruxelles : certains convois de pompiers seront escortés par la police lors du Nouvel An",
-     "lead": "L’objectif est d’éviter que les pompiers soient victimes d’actes de violence, indique l’organisme régional chargé..."
-    }
-   },
-   "message_id": 41,
-   "auto_at": "2026-12-30T21:00:00+01:00",
-   "reviewed": true,
-   "image": "resumen-2026-12-30-revisado",
-   "creation_id": "18203081089401219"
-  }
- },
+ "pending": {},
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
@@ -71,7 +20,8 @@
   "cola-capa",
   "resumen-2026-12-28",
   "cola-correcao-de-lijn",
-  "resumen-2026-12-29"
+  "resumen-2026-12-29",
+  "resumen-2026-12-30"
  ],
  "queue_done": [
   "cola-passagem-de-ano-stib",

@@ -1,5 +1,31 @@
 [
  {
+  "date": "2026-12-30",
+  "news": [
+   {
+    "title": "STIB, em Bruxelas: bilhetes e passes mensais e anuais ficam mais caros a 1 de fevereiro de 2027",
+    "text": "O preço dos passes reduzidos para jovens e seniores não muda, confirma a empresa.",
+    "source": "VRT NWS",
+    "lang": "nl",
+    "url": "https://vrtnws.be/p.dLR0D5m5e"
+   },
+   {
+    "title": "Prisões belgas: o pessoal poderá voltar a fazer greve por falta de segurança e de meios",
+    "text": "Os sindicatos decidem depois de analisarem novos dados sobre o pessoal, no início de janeiro.",
+    "source": "The Brussels Times",
+    "lang": "en",
+    "url": "https://www.brusselstimes.com/belgium/2467465/belgian-prison-staff-may-strike-again-over-safety-and-shortages/"
+   },
+   {
+    "title": "Bruxelas: a polícia vai escoltar algumas equipas de bombeiros e ambulâncias na noite de passagem de ano",
+    "text": "O objetivo é evitar que sejam vítimas de violência.",
+    "source": "RTBF",
+    "lang": "fr",
+    "url": "https://www.rtbf.be/article/bruxelles-certains-convois-de-pompiers-seront-escortes-par-la-police-lors-du-nouvel-an-11835888"
+   }
+  ]
+ },
+ {
   "date": "2026-12-29",
   "news": [
    {
