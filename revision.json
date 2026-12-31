@@ -1,26 +1,26 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "reviewed": [
-  "https://vrtnws.be/p.dLR0D5m5e",
-  "https://vrtnws.be/p.VLNwDlny6",
-  "https://www.brusselstimes.com/belgium/2467465/belgian-prison-staff-may-strike-again-over-safety-and-shortages/",
-  "https://www.rtbf.be/article/bruxelles-certains-convois-de-pompiers-seront-escortes-par-la-police-lors-du-nouvel-an-11835888"
+  "https://www.rtbf.be/article/un-noel-magique-a-l-hopital-des-enfants-reine-fabiola-c-est-tres-touchant-de-les-voir-retrouver-le-sourire-11836215",
+  "https://www.brusselstimes.com/belgium/2468431/belgian-justice-ministers-considers-housing-inmates-on-military-bases/",
+  "https://vrtnws.be/p.QAbwp0VOj",
+  "https://vrtnws.be/p.43p6yvQEo"
  ],
  "remove": {
-  "https://vrtnws.be/p.VLNwDlny6": "une un delito con el origen de una persona"
+  "https://vrtnws.be/p.QAbwp0VOj": "no queda claro a qué alquileres afecta y no es de Bruselas"
  },
  "changes": {
-  "https://vrtnws.be/p.dLR0D5m5e": {
-   "title": "STIB, em Bruxelas: bilhetes e passes mensais e anuais ficam mais caros a 1 de fevereiro de 2027",
-   "text": "O preço dos passes reduzidos para jovens e seniores não muda, confirma a empresa."
+  "https://www.rtbf.be/article/un-noel-magique-a-l-hopital-des-enfants-reine-fabiola-c-est-tres-touchant-de-les-voir-retrouver-le-sourire-11836215": {
+   "title": "Natal no Hôpital Universitaire des Enfants Reine Fabiola: «É muito comovente vê-los recuperar o sorriso»",
+   "text": "Além do pessoal de saúde, o hospital de Bruxelas trabalha também com equipas educativas."
   },
-  "https://www.brusselstimes.com/belgium/2467465/belgian-prison-staff-may-strike-again-over-safety-and-shortages/": {
-   "title": "Prisões belgas: o pessoal poderá voltar a fazer greve por falta de segurança e de meios",
-   "text": "Os sindicatos decidem depois de analisarem novos dados sobre o pessoal, no início de janeiro."
+  "https://www.brusselstimes.com/belgium/2468431/belgian-justice-ministers-considers-housing-inmates-on-military-bases/": {
+   "title": "A ministra da Justiça belga estuda a possibilidade de alojar pessoas presas em bases militares",
+   "text": "Annelies Verlinden (CD&V) analisa três locais para criar vagas temporárias. Ainda não há decisão."
   },
-  "https://www.rtbf.be/article/bruxelles-certains-convois-de-pompiers-seront-escortes-par-la-police-lors-du-nouvel-an-11835888": {
-   "title": "Bruxelas: a polícia vai escoltar algumas equipas de bombeiros e ambulâncias na noite de passagem de ano",
-   "text": "O objetivo é evitar que sejam vítimas de violência."
+  "https://vrtnws.be/p.43p6yvQEo": {
+   "title": "Laken, em Bruxelas: objetos atirados contra bombeiros e polícia enquanto apagavam caixotes do lixo a arder",
+   "text": "Foi na quarta-feira à noite. Um agente levou com uma pedra no joelho e teve de ir ao hospital."
   }
  }
 }
