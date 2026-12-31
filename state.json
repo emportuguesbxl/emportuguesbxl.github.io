@@ -5,7 +5,62 @@
    "https://x.com/mne_pt/status/2137524790067925341"
   ]
  },
- "pending": {},
+ "pending": {
+  "resumen-2026-12-31": {
+   "caption": "Notícias de hoje em Bruxelas e na Bélgica, 31 de dezembro\n\nUm Natal mágico no Hospital Infantil Reine Fabiola: «É muito comovente vê-los a recuperar o sorriso»\nRTBF: https://www.rtbf.be/article/un-noel-magique-a-l-hopital-des-enfants-reine-fabiola-c-est-tres-touchant-de-les-voir-retrouver-le-sourire-11836215\n\nO ministro da Justiça belga está a ponderar a possibilidade de alojar reclusos em bases militares\nA ministra da Justiça, Annelies Verlinden (CD&V), está a analisar três possíveis instalações militares para criar capacidade adicional temporária.\nThe Brussels Times: https://www.brusselstimes.com/belgium/2468431/belgian-justice-ministers-considers-housing-inmates-on-military-bases/\n\nQuem alugar uma casa durante o Tomorrowland terá de pagar, em Rumst, pelo menos 600 euros de imposto\nQuem alugar um quarto ou uma casa inteira em Rumst terá de pagar um imposto municipal considerável a partir de 2027.\nVRT NWS: https://vrtnws.be/p.QAbwp0VOj\n\nBombeiros e polícia de Bruxelas foram alvo de arremessos de objetos em Laken enquanto apagavam o fogo em caixotes do lixo: um agente foi atingido por uma pedra\nNa quarta-feira à noite, os bombeiros e a polícia de Bruxelas foram alvo de projéteis durante uma intervenção em Laken.\nVRT NWS: https://vrtnws.be/p.43p6yvQEo\n\nLink de cada notícia na bio.\nTítulos e frases traduzidos automaticamente. O texto válido é o original.\n\nConta não oficial.\n\n#portuguesnabelgica #belgica #bruxelas #bruxelles #brussels",
+   "date": "2026-12-31",
+   "digest": [
+    {
+     "title": "Um Natal mágico no Hospital Infantil Reine Fabiola: «É muito comovente vê-los a recuperar o sorriso»",
+     "text": "",
+     "source": "RTBF",
+     "lang": "fr",
+     "url": "https://www.rtbf.be/article/un-noel-magique-a-l-hopital-des-enfants-reine-fabiola-c-est-tres-touchant-de-les-voir-retrouver-le-sourire-11836215"
+    },
+    {
+     "title": "O ministro da Justiça belga está a ponderar a possibilidade de alojar reclusos em bases militares",
+     "text": "A ministra da Justiça, Annelies Verlinden (CD&V), está a analisar três possíveis instalações militares para criar capacidade adicional temporária.",
+     "source": "The Brussels Times",
+     "lang": "en",
+     "url": "https://www.brusselstimes.com/belgium/2468431/belgian-justice-ministers-considers-housing-inmates-on-military-bases/"
+    },
+    {
+     "title": "Quem alugar uma casa durante o Tomorrowland terá de pagar, em Rumst, pelo menos 600 euros de imposto",
+     "text": "Quem alugar um quarto ou uma casa inteira em Rumst terá de pagar um imposto municipal considerável a partir de 2027.",
+     "source": "VRT NWS",
+     "lang": "nl",
+     "url": "https://vrtnws.be/p.QAbwp0VOj"
+    },
+    {
+     "title": "Bombeiros e polícia de Bruxelas foram alvo de arremessos de objetos em Laken enquanto apagavam o fogo em caixotes do lixo: um agente foi atingido por uma pedra",
+     "text": "Na quarta-feira à noite, os bombeiros e a polícia de Bruxelas foram alvo de projéteis durante uma intervenção em Laken.",
+     "source": "VRT NWS",
+     "lang": "nl",
+     "url": "https://vrtnws.be/p.43p6yvQEo"
+    }
+   ],
+   "original": {
+    "https://www.rtbf.be/article/un-noel-magique-a-l-hopital-des-enfants-reine-fabiola-c-est-tres-touchant-de-les-voir-retrouver-le-sourire-11836215": {
+     "title": "Un Noël magique à l’hôpital des enfants Reine Fabiola : \"C’est très touchant de les voir retrouver le sourire\"",
+     "lead": "Outre le personnel soignant, l’hôpital universitaire des enfants Reine Fabiola travaille aussi avec des éducateurs..."
+    },
+    "https://www.brusselstimes.com/belgium/2468431/belgian-justice-ministers-considers-housing-inmates-on-military-bases/": {
+     "title": "Belgian Justice Ministers considers housing inmates on military bases",
+     "lead": "Justice Minister Annelies Verlinden (CD&V) is studying three possible military sites to create temporary extra capacity."
+    },
+    "https://vrtnws.be/p.QAbwp0VOj": {
+     "title": "Wie huis verhuurt tijdens Tomorrowland, moet in Rumst minstens 600 euro belasting betalen",
+     "lead": "Wie een kamer of volledige woning verhuurt in Rumst moet daar vanaf 2027 een forse gemeentebelasting op betalen. Dat schrijft Gazet van Antwerpen en wordt ook aan onze redactie bevestigd. Dat de maatregel vooral mensen treft die tijdens Tomorrowland willen verhuren, wordt door de gemeente tegengesproken."
+    },
+    "https://vrtnws.be/p.43p6yvQEo": {
+     "title": "Brusselse brandweer en politie bekogeld in Laken tijdens blussen van vuilnisbakken: agent geraakt door steen",
+     "lead": "De Brusselse brandweer en politie zijn woensdagavond bekogeld met projectielen tijdens een interventie in Laken. Een politieagent werd door een steen aan zijn knie geraakt en moest naar het ziekenhuis. De politie heeft een onderzoek geopend."
+    }
+   },
+   "message_id": 44,
+   "auto_at": "2026-12-31T21:05:13+01:00"
+  }
+ },
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
@@ -74,6 +129,6 @@
  "queue_last": "2026-12-29T10:27:33+00:00",
  "x_next": 1798788907,
  "x_error": null,
- "digest_last": "2026-12-30",
+ "digest_last": "2026-12-31",
  "x_since": "2138661348770779143"
 }
