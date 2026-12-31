@@ -64,9 +64,13 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           activos=$(gh run list --workflow reloj.yml --limit 20 --json status \
-            --jq '[.[] | select(.status != "completed")] | length')
+            --jq '[.[] | select(.status != "completed")] | length' || echo 0)
           if [ "$activos" = "0" ]; then
-            gh workflow run reloj.yml --ref main
+            for espera in 10 30 60 120 180 0; do   # GitHub falla a veces: sin este reloj, el bot se para
+              gh workflow run reloj.yml --ref main && exit 0
+              sleep $espera
+            done
+            exit 1
           else
             echo "Ya hay un reloj en marcha."
           fi

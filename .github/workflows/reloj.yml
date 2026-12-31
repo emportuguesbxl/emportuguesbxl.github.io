@@ -46,7 +46,11 @@ jobs:
             echo "::error::El entorno 'espera' no tiene temporizador. Ponlo en Settings > Environments."
             exit 1
           fi
-          gh workflow run bot.yml --ref main
+          for pausa in 5 15 30 60 90 0; do   # GitHub falla a veces: sin este arranque, el bot se para
+            gh workflow run bot.yml --ref main && exit 0
+            sleep $pausa
+          done
+          exit 1
       - name: Los domingos, lanzar las estadísticas
         continue-on-error: true      # un fallo aquí no afecta al bot
         env:
