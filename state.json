@@ -5,58 +5,7 @@
    "https://x.com/mne_pt/status/2137524790067925341"
   ]
  },
- "pending": {
-  "resumen-2026-12-31": {
-   "caption": "Notícias de hoje em Bruxelas e na Bélgica, 31 de dezembro\n\nNatal no Hôpital Universitaire des Enfants Reine Fabiola: «É muito comovente vê-los recuperar o sorriso»\nAlém do pessoal de saúde, o hospital de Bruxelas trabalha também com equipas educativas.\nRTBF: https://www.rtbf.be/article/un-noel-magique-a-l-hopital-des-enfants-reine-fabiola-c-est-tres-touchant-de-les-voir-retrouver-le-sourire-11836215\n\nA ministra da Justiça belga estuda a possibilidade de alojar pessoas presas em bases militares\nAnnelies Verlinden (CD&V) analisa três locais para criar vagas temporárias. Ainda não há decisão.\nThe Brussels Times: https://www.brusselstimes.com/belgium/2468431/belgian-justice-ministers-considers-housing-inmates-on-military-bases/\n\nLaken, em Bruxelas: objetos atirados contra bombeiros e polícia enquanto apagavam caixotes do lixo a arder\nFoi na quarta-feira à noite. Um agente levou com uma pedra no joelho e teve de ir ao hospital.\nVRT NWS: https://vrtnws.be/p.43p6yvQEo\n\nLink de cada notícia na bio.\nTítulos e frases traduzidos automaticamente. O texto válido é o original.\n\nConta não oficial.\n\n#portuguesnabelgica #belgica #bruxelas #bruxelles #brussels",
-   "date": "2026-12-31",
-   "digest": [
-    {
-     "title": "Natal no Hôpital Universitaire des Enfants Reine Fabiola: «É muito comovente vê-los recuperar o sorriso»",
-     "text": "Além do pessoal de saúde, o hospital de Bruxelas trabalha também com equipas educativas.",
-     "source": "RTBF",
-     "lang": "fr",
-     "url": "https://www.rtbf.be/article/un-noel-magique-a-l-hopital-des-enfants-reine-fabiola-c-est-tres-touchant-de-les-voir-retrouver-le-sourire-11836215"
-    },
-    {
-     "title": "A ministra da Justiça belga estuda a possibilidade de alojar pessoas presas em bases militares",
-     "text": "Annelies Verlinden (CD&V) analisa três locais para criar vagas temporárias. Ainda não há decisão.",
-     "source": "The Brussels Times",
-     "lang": "en",
-     "url": "https://www.brusselstimes.com/belgium/2468431/belgian-justice-ministers-considers-housing-inmates-on-military-bases/"
-    },
-    {
-     "title": "Laken, em Bruxelas: objetos atirados contra bombeiros e polícia enquanto apagavam caixotes do lixo a arder",
-     "text": "Foi na quarta-feira à noite. Um agente levou com uma pedra no joelho e teve de ir ao hospital.",
-     "source": "VRT NWS",
-     "lang": "nl",
-     "url": "https://vrtnws.be/p.43p6yvQEo"
-    }
-   ],
-   "original": {
-    "https://www.rtbf.be/article/un-noel-magique-a-l-hopital-des-enfants-reine-fabiola-c-est-tres-touchant-de-les-voir-retrouver-le-sourire-11836215": {
-     "title": "Un Noël magique à l’hôpital des enfants Reine Fabiola : \"C’est très touchant de les voir retrouver le sourire\"",
-     "lead": "Outre le personnel soignant, l’hôpital universitaire des enfants Reine Fabiola travaille aussi avec des éducateurs..."
-    },
-    "https://www.brusselstimes.com/belgium/2468431/belgian-justice-ministers-considers-housing-inmates-on-military-bases/": {
-     "title": "Belgian Justice Ministers considers housing inmates on military bases",
-     "lead": "Justice Minister Annelies Verlinden (CD&V) is studying three possible military sites to create temporary extra capacity."
-    },
-    "https://vrtnws.be/p.QAbwp0VOj": {
-     "title": "Wie huis verhuurt tijdens Tomorrowland, moet in Rumst minstens 600 euro belasting betalen",
-     "lead": "Wie een kamer of volledige woning verhuurt in Rumst moet daar vanaf 2027 een forse gemeentebelasting op betalen. Dat schrijft Gazet van Antwerpen en wordt ook aan onze redactie bevestigd. Dat de maatregel vooral mensen treft die tijdens Tomorrowland willen verhuren, wordt door de gemeente tegengesproken."
-    },
-    "https://vrtnws.be/p.43p6yvQEo": {
-     "title": "Brusselse brandweer en politie bekogeld in Laken tijdens blussen van vuilnisbakken: agent geraakt door steen",
-     "lead": "De Brusselse brandweer en politie zijn woensdagavond bekogeld met projectielen tijdens een interventie in Laken. Een politieagent werd door een steen aan zijn knie geraakt en moest naar het ziekenhuis. De politie heeft een onderzoek geopend."
-    }
-   },
-   "message_id": 45,
-   "auto_at": "2026-12-31T21:05:13+01:00",
-   "reviewed": true,
-   "image": "resumen-2026-12-31-revisado",
-   "creation_id": "18203293816401219"
-  }
- },
+ "pending": {},
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
@@ -72,7 +21,8 @@
   "resumen-2026-12-28",
   "cola-correcao-de-lijn",
   "resumen-2026-12-29",
-  "resumen-2026-12-30"
+  "resumen-2026-12-30",
+  "resumen-2026-12-31"
  ],
  "queue_done": [
   "cola-passagem-de-ano-stib",
