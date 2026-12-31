@@ -1,6 +1,13 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "news": [
+  {
+   "title": "Baixa o preço máximo dos combustíveis a 1 de janeiro",
+   "text": "O gasóleo (diesel, B7) baixa 6,6 cêntimos, para 2,027 euros por litro. A gasolina 95 (E10) baixa 0,4 cêntimos, para 1,804 euros.",
+   "source": "RTBF",
+   "lang": "fr",
+   "url": "https://www.rtbf.be/article/un-coup-de-pompe-apres-le-nouvel-an-les-prix-de-l-essence-et-du-diesel-baisseront-le-1er-janvier-11836141"
+  },
   {
    "title": "Antibióticos à unidade nas farmácias a partir de 1 de janeiro",
    "text": "A farmácia vai poder dar a quantidade exata de que cada paciente precisa, em vez da caixa inteira, e o preço será calculado por unidade. Vale para comprimidos, cápsulas e saquetas (sachês). Os xaropes ficam de fora.",
@@ -9,25 +16,18 @@
    "url": "https://www.rtbf.be/article/remboursements-hopitaux-test-du-sommeil-tabac-tout-ce-qui-change-au-1er-janvier-pour-votre-sante-en-2027-11835060"
   },
   {
-   "title": "O Parlamento Europeu vai renovar o edifício Paul-Henri Spaak, em Bruxelas",
-   "text": "A Região de Bruxelas deu a licença. As obras começam em 2027 e acabam em 2030. Vai ter painéis solares, melhor isolamento e uma fachada com mais luz.",
-   "source": "The Brussels Times",
-   "lang": "en",
-   "url": "https://www.brusselstimes.com/brussels/2466919/brussels-gives-go-ahead-for-major-environmental-revamp-of-european-parliament/"
-  },
-  {
-   "title": "Mais animais selvagens atendidos em Geraardsbergen",
-   "text": "O centro SOS Wilde Dieren recebeu este ano mais de 3.200 animais. Em 2025 foram quase 3.000. O centro relaciona isso sobretudo com as ondas de calor de julho e a seca. Os corços duplicaram.",
+   "title": "Os animais do ZOO Antwerpen passam a noite abrigados",
+   "text": "Assim não se assustam com os fogos de artifício. Para as cegonhas, os patos e outras aves entrarem, a equipa (equipe) usa apitos e sinos. Cada espécie reconhece o seu próprio som.",
    "source": "VRT NWS",
    "lang": "nl",
-   "url": "https://vrtnws.be/p.bDoxPO0lL"
+   "url": "https://vrtnws.be/p.43p6xEay1"
   },
   {
-   "title": "Mais de 600 pessoas despedem-se do ano no lago de Rotselaar",
-   "text": "O mergulho é amanhã, 31 de dezembro. No ano passado as vagas esgotaram e desta vez há lugar para 700.",
+   "title": "Festa de passagem de ano para pessoas sem casa na sala AB de Bruxelas",
+   "text": "O voluntariado prepara um menu de três pratos para cerca de 250 pessoas. Depois há baile.",
    "source": "VRT NWS",
    "lang": "nl",
-   "url": "https://vrtnws.be/p.kQOLVmWxa"
+   "url": "https://vrtnws.be/p.nwv8VAKwX"
   }
  ]
 }
