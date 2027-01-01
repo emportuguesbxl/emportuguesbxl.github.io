@@ -1,33 +1,33 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "news": [
   {
-   "title": "Baixa o preço máximo dos combustíveis a 1 de janeiro",
-   "text": "O gasóleo (diesel, B7) baixa 6,6 cêntimos, para 2,027 euros por litro. A gasolina 95 (E10) baixa 0,4 cêntimos, para 1,804 euros.",
+   "title": "A tempestade Eric passa pela Bélgica",
+   "text": "Esta noite pode haver rajadas de até 90 km/h na costa. Nas Ardenas podem cair até 20 cm de neve. Se for conduzir (dirigir), veja antes como estão as estradas.",
    "source": "RTBF",
    "lang": "fr",
-   "url": "https://www.rtbf.be/article/un-coup-de-pompe-apres-le-nouvel-an-les-prix-de-l-essence-et-du-diesel-baisseront-le-1er-janvier-11836141"
+   "url": "https://www.rtbf.be/article/tempete-eric-le-suivi-avec-de-la-pluie-du-vent-et-de-la-neige-pour-ce-premier-jour-de-l-an-11836371"
   },
   {
-   "title": "Antibióticos à unidade nas farmácias a partir de 1 de janeiro",
-   "text": "A farmácia vai poder dar a quantidade exata de que cada paciente precisa, em vez da caixa inteira, e o preço será calculado por unidade. Vale para comprimidos, cápsulas e saquetas (sachês). Os xaropes ficam de fora.",
+   "title": "2026 foi o ano mais quente na Bélgica desde 1833",
+   "text": "A temperatura média em Uccle foi de 12,5 °C e o normal são 11 °C. Houve 17 dias com mais de 30 °C.",
    "source": "RTBF",
    "lang": "fr",
-   "url": "https://www.rtbf.be/article/remboursements-hopitaux-test-du-sommeil-tabac-tout-ce-qui-change-au-1er-janvier-pour-votre-sante-en-2027-11835060"
+   "url": "https://www.rtbf.be/article/2026-fut-l-annee-la-plus-chaude-jamais-enregistree-en-belgique-infographies-11836391"
   },
   {
-   "title": "Os animais do ZOO Antwerpen passam a noite abrigados",
-   "text": "Assim não se assustam com os fogos de artifício. Para as cegonhas, os patos e outras aves entrarem, a equipa (equipe) usa apitos e sinos. Cada espécie reconhece o seu próprio som.",
-   "source": "VRT NWS",
-   "lang": "nl",
-   "url": "https://vrtnws.be/p.43p6xEay1"
+   "title": "Mudanças a partir de 1 de janeiro",
+   "text": "O selo para uma carta normal, não prioritária, custa 1,77 euros. Mais de 500.000 pessoas que trabalham em escritórios vão ganhar mais 4,35%. As faturas da luz e do gás têm de ser mais claras.",
+   "source": "The Brussels Times",
+   "lang": "en",
+   "url": "https://www.brusselstimes.com/brussels-2/2467497/pay-rises-higher-bills-and-e-scooters-leave-brussels-what-changes-in-belgium-on-1-january-2027/"
   },
   {
-   "title": "Festa de passagem de ano para pessoas sem casa na sala AB de Bruxelas",
-   "text": "O voluntariado prepara um menu de três pratos para cerca de 250 pessoas. Depois há baile.",
-   "source": "VRT NWS",
-   "lang": "nl",
-   "url": "https://vrtnws.be/p.nwv8VAKwX"
+   "title": "O euro faz 25 anos nos nossos bolsos",
+   "text": "Em 2002, doze países deixaram a sua moeda, entre eles a Bélgica e Portugal. Mais de metade das moedas de francos belgas nunca foi devolvida.",
+   "source": "RTBF",
+   "lang": "fr",
+   "url": "https://www.rtbf.be/article/l-euro-est-dans-nos-portefeuilles-depuis-deja-un-quart-de-siecle-11836133"
   }
  ]
 }
