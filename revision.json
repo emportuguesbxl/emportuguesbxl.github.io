@@ -1,26 +1,26 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "reviewed": [
-  "https://www.rtbf.be/article/un-noel-magique-a-l-hopital-des-enfants-reine-fabiola-c-est-tres-touchant-de-les-voir-retrouver-le-sourire-11836215",
-  "https://www.brusselstimes.com/belgium/2468431/belgian-justice-ministers-considers-housing-inmates-on-military-bases/",
-  "https://vrtnws.be/p.QAbwp0VOj",
-  "https://vrtnws.be/p.43p6yvQEo"
+  "https://vrtnws.be/p.qENJy1YBy",
+  "https://vrtnws.be/p.43pP57O9D",
+  "https://www.rtbf.be/article/tempete-eric-treize-interventions-des-pompiers-bruxellois-en-raison-des-conditions-meteorologiques-11836434",
+  "https://www.brusselstimes.com/brussels/2469137/police-arrest-16-in-brussels-as-emergency-services-report-calmer-new-years-eve/"
  ],
  "remove": {
-  "https://vrtnws.be/p.QAbwp0VOj": "no queda claro a qué alquileres afecta y no es de Bruselas"
+  "https://vrtnws.be/p.43pP57O9D": "es de Francia, no de Bruselas ni de Bélgica"
  },
  "changes": {
-  "https://www.rtbf.be/article/un-noel-magique-a-l-hopital-des-enfants-reine-fabiola-c-est-tres-touchant-de-les-voir-retrouver-le-sourire-11836215": {
-   "title": "Natal no Hôpital Universitaire des Enfants Reine Fabiola: «É muito comovente vê-los recuperar o sorriso»",
-   "text": "Além do pessoal de saúde, o hospital de Bruxelas trabalha também com equipas educativas."
+  "https://vrtnws.be/p.qENJy1YBy": {
+   "title": "Jovens da comunidade muçulmana Ahmadiyya recolheram hoje lixo das ruas em 18 cidades e municípios belgas",
+   "text": "Fazem-no todos os anos a 1 de janeiro, com a ajuda de outras pessoas voluntárias."
   },
-  "https://www.brusselstimes.com/belgium/2468431/belgian-justice-ministers-considers-housing-inmates-on-military-bases/": {
-   "title": "A ministra da Justiça belga estuda a possibilidade de alojar pessoas presas em bases militares",
-   "text": "Annelies Verlinden (CD&V) analisa três locais para criar vagas temporárias. Ainda não há decisão."
+  "https://www.rtbf.be/article/tempete-eric-treize-interventions-des-pompiers-bruxellois-en-raison-des-conditions-meteorologiques-11836434": {
+   "title": "Tempestade Eric: bombeiros de Bruxelas fizeram treze intervenções devido ao mau tempo",
+   "text": "Dez foram por ruas inundadas, com as sarjetas entupidas, e duas por árvores caídas."
   },
-  "https://vrtnws.be/p.43p6yvQEo": {
-   "title": "Laken, em Bruxelas: objetos atirados contra bombeiros e polícia enquanto apagavam caixotes do lixo a arder",
-   "text": "Foi na quarta-feira à noite. Um agente levou com uma pedra no joelho e teve de ir ao hospital."
+  "https://www.brusselstimes.com/brussels/2469137/police-arrest-16-in-brussels-as-emergency-services-report-calmer-new-years-eve/": {
+   "title": "Passagem de ano em Bruxelas: os bombeiros falam de uma noite «mais calma» do que nos anos anteriores",
+   "text": "A polícia fez várias detenções administrativas e houve pessoas feridas em incidentes com fogo de artifício."
   }
  }
 }
