@@ -5,7 +5,62 @@
    "https://x.com/mne_pt/status/2137524790067925341"
   ]
  },
- "pending": {},
+ "pending": {
+  "resumen-2027-01-01": {
+   "caption": "Notícias de hoje em Bruxelas e na Bélgica, 1 de janeiro\n\nDa costa até Eupen: hoje, jovens muçulmanos recolheram lixo abandonado em 18 cidades e municípios belgas\nEsta manhã, em 18 cidades e municípios belgas, dezenas de jovens muçulmanos e outros voluntários saíram às ruas para recolher lixo espalhado.\nVRT NWS: https://vrtnws.be/p.qENJy1YBy\n\n400 000 famílias sem eletricidade e alerta vermelho em dois departamentos: a tempestade Eric faz-se sentir com força em França\nEm França, por volta das 15h, 400 000 famílias ficaram sem eletricidade após a passagem da tempestade Eric, que trouxe consigo, entre outros fenómenos, ventos fortes e chuva intensa.\nVRT NWS: https://vrtnws.be/p.43pP57O9D\n\nTempête Eric: treze intervenções dos bombeiros de Bruxelas devido às condições meteorológicas\nRTBF: https://www.rtbf.be/article/tempete-eric-treize-interventions-des-pompiers-bruxellois-en-raison-des-conditions-meteorologiques-11836434\n\nA polícia detém 45 pessoas em Bruxelas, enquanto os serviços de emergência relatam uma véspera de Ano Novo «mais tranquila»\nThe Brussels Times: https://www.brusselstimes.com/brussels/2469137/police-arrest-16-in-brussels-as-emergency-services-report-calmer-new-years-eve/\n\nLink de cada notícia na bio.\nTítulos e frases traduzidos automaticamente. O texto válido é o original.\n\nConta não oficial.\n\n#portuguesnabelgica #belgica #bruxelas #bruxelles #brussels",
+   "date": "2027-01-01",
+   "digest": [
+    {
+     "title": "Da costa até Eupen: hoje, jovens muçulmanos recolheram lixo abandonado em 18 cidades e municípios belgas",
+     "text": "Esta manhã, em 18 cidades e municípios belgas, dezenas de jovens muçulmanos e outros voluntários saíram às ruas para recolher lixo espalhado.",
+     "source": "VRT NWS",
+     "lang": "nl",
+     "url": "https://vrtnws.be/p.qENJy1YBy"
+    },
+    {
+     "title": "400 000 famílias sem eletricidade e alerta vermelho em dois departamentos: a tempestade Eric faz-se sentir com força em França",
+     "text": "Em França, por volta das 15h, 400 000 famílias ficaram sem eletricidade após a passagem da tempestade Eric, que trouxe consigo, entre outros fenómenos, ventos fortes e chuva intensa.",
+     "source": "VRT NWS",
+     "lang": "nl",
+     "url": "https://vrtnws.be/p.43pP57O9D"
+    },
+    {
+     "title": "Tempête Eric: treze intervenções dos bombeiros de Bruxelas devido às condições meteorológicas",
+     "text": "",
+     "source": "RTBF",
+     "lang": "fr",
+     "url": "https://www.rtbf.be/article/tempete-eric-treize-interventions-des-pompiers-bruxellois-en-raison-des-conditions-meteorologiques-11836434"
+    },
+    {
+     "title": "A polícia detém 45 pessoas em Bruxelas, enquanto os serviços de emergência relatam uma véspera de Ano Novo «mais tranquila»",
+     "text": "",
+     "source": "The Brussels Times",
+     "lang": "en",
+     "url": "https://www.brusselstimes.com/brussels/2469137/police-arrest-16-in-brussels-as-emergency-services-report-calmer-new-years-eve/"
+    }
+   ],
+   "original": {
+    "https://vrtnws.be/p.qENJy1YBy": {
+     "title": "Van de kust tot Eupen: in 18 Belgische steden en gemeenten ruimden moslimjongeren vandaag zwerfvuil op",
+     "lead": "In 18 Belgische steden en gemeenten trokken telkens tientallen moslimjongeren en andere vrijwilligers vanmorgen de straten op om zwerfvuil te verzamelen. Dat doet de Ahmadiyya Moslim Gemeenschap al jaren traditioneel op 1 januari. \"Van je land houden is deel van ons geloof. Dat tonen we liever met een vuilniszak in de hand dan met grote woorden\", zegt Asif Bin Owais, nationaal voorzitter van Majlis Khuddam-ul-Ahmadiyya, de jongerenvereniging van Ahmadiyya Moslim Gemeenschap."
+    },
+    "https://vrtnws.be/p.43pP57O9D": {
+     "title": "400.000 gezinnen zonder stroom en code rood in 2 departementen: storm Eric laat zich stevig voelen in Frankrijk",
+     "lead": "In Frankrijk zaten rond 15 uur 400.000 huishoudens zonder stroom na de doortocht van storm Eric, die onder meer felle winden en hevige regen met zich meebrengt. De Franse autoriteiten manen hun landgenoten aan om voorzichtig te zijn als ze de weg opgaan."
+    },
+    "https://www.rtbf.be/article/tempete-eric-treize-interventions-des-pompiers-bruxellois-en-raison-des-conditions-meteorologiques-11836434": {
+     "title": "Tempête Eric : treize interventions des pompiers bruxellois en raison des conditions météorologiques",
+     "lead": "Deux interventions concernaient des arbres tombés, dix des voiries inondées à la suite de l'obstruction d'avaloirs et une..."
+    },
+    "https://www.brusselstimes.com/brussels/2469137/police-arrest-16-in-brussels-as-emergency-services-report-calmer-new-years-eve/": {
+     "title": "Police arrest 45 in Brussels as emergency services report 'calmer' New Year's Eve",
+     "lead": ""
+    }
+   },
+   "message_id": 48,
+   "auto_at": "2027-01-01T21:00:00+01:00"
+  }
+ },
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
@@ -77,6 +132,6 @@
  "queue_last": "2026-12-29T10:27:33+00:00",
  "x_next": 1798833201,
  "x_error": null,
- "digest_last": "2026-12-31",
+ "digest_last": "2027-01-01",
  "x_since": "2138661348770779143"
 }
