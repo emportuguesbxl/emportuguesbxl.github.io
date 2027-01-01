@@ -5,58 +5,7 @@
    "https://x.com/mne_pt/status/2137524790067925341"
   ]
  },
- "pending": {
-  "resumen-2027-01-01": {
-   "caption": "Notícias de hoje em Bruxelas e na Bélgica, 1 de janeiro\n\nJovens da comunidade muçulmana Ahmadiyya recolheram hoje lixo das ruas em 18 cidades e municípios belgas\nFazem-no todos os anos a 1 de janeiro, com a ajuda de outras pessoas voluntárias.\nVRT NWS: https://vrtnws.be/p.qENJy1YBy\n\nTempestade Eric: bombeiros de Bruxelas fizeram treze intervenções devido ao mau tempo\nDez foram por ruas inundadas, com as sarjetas entupidas, e duas por árvores caídas.\nRTBF: https://www.rtbf.be/article/tempete-eric-treize-interventions-des-pompiers-bruxellois-en-raison-des-conditions-meteorologiques-11836434\n\nPassagem de ano em Bruxelas: os bombeiros falam de uma noite «mais calma» do que nos anos anteriores\nA polícia fez várias detenções administrativas e houve pessoas feridas em incidentes com fogo de artifício.\nThe Brussels Times: https://www.brusselstimes.com/brussels/2469137/police-arrest-16-in-brussels-as-emergency-services-report-calmer-new-years-eve/\n\nLink de cada notícia na bio.\nTítulos e frases traduzidos automaticamente. O texto válido é o original.\n\nConta não oficial.\n\n#portuguesnabelgica #belgica #bruxelas #bruxelles #brussels",
-   "date": "2027-01-01",
-   "digest": [
-    {
-     "title": "Jovens da comunidade muçulmana Ahmadiyya recolheram hoje lixo das ruas em 18 cidades e municípios belgas",
-     "text": "Fazem-no todos os anos a 1 de janeiro, com a ajuda de outras pessoas voluntárias.",
-     "source": "VRT NWS",
-     "lang": "nl",
-     "url": "https://vrtnws.be/p.qENJy1YBy"
-    },
-    {
-     "title": "Tempestade Eric: bombeiros de Bruxelas fizeram treze intervenções devido ao mau tempo",
-     "text": "Dez foram por ruas inundadas, com as sarjetas entupidas, e duas por árvores caídas.",
-     "source": "RTBF",
-     "lang": "fr",
-     "url": "https://www.rtbf.be/article/tempete-eric-treize-interventions-des-pompiers-bruxellois-en-raison-des-conditions-meteorologiques-11836434"
-    },
-    {
-     "title": "Passagem de ano em Bruxelas: os bombeiros falam de uma noite «mais calma» do que nos anos anteriores",
-     "text": "A polícia fez várias detenções administrativas e houve pessoas feridas em incidentes com fogo de artifício.",
-     "source": "The Brussels Times",
-     "lang": "en",
-     "url": "https://www.brusselstimes.com/brussels/2469137/police-arrest-16-in-brussels-as-emergency-services-report-calmer-new-years-eve/"
-    }
-   ],
-   "original": {
-    "https://vrtnws.be/p.qENJy1YBy": {
-     "title": "Van de kust tot Eupen: in 18 Belgische steden en gemeenten ruimden moslimjongeren vandaag zwerfvuil op",
-     "lead": "In 18 Belgische steden en gemeenten trokken telkens tientallen moslimjongeren en andere vrijwilligers vanmorgen de straten op om zwerfvuil te verzamelen. Dat doet de Ahmadiyya Moslim Gemeenschap al jaren traditioneel op 1 januari. \"Van je land houden is deel van ons geloof. Dat tonen we liever met een vuilniszak in de hand dan met grote woorden\", zegt Asif Bin Owais, nationaal voorzitter van Majlis Khuddam-ul-Ahmadiyya, de jongerenvereniging van Ahmadiyya Moslim Gemeenschap."
-    },
-    "https://vrtnws.be/p.43pP57O9D": {
-     "title": "400.000 gezinnen zonder stroom en code rood in 2 departementen: storm Eric laat zich stevig voelen in Frankrijk",
-     "lead": "In Frankrijk zaten rond 15 uur 400.000 huishoudens zonder stroom na de doortocht van storm Eric, die onder meer felle winden en hevige regen met zich meebrengt. De Franse autoriteiten manen hun landgenoten aan om voorzichtig te zijn als ze de weg opgaan."
-    },
-    "https://www.rtbf.be/article/tempete-eric-treize-interventions-des-pompiers-bruxellois-en-raison-des-conditions-meteorologiques-11836434": {
-     "title": "Tempête Eric : treize interventions des pompiers bruxellois en raison des conditions météorologiques",
-     "lead": "Deux interventions concernaient des arbres tombés, dix des voiries inondées à la suite de l'obstruction d'avaloirs et une..."
-    },
-    "https://www.brusselstimes.com/brussels/2469137/police-arrest-16-in-brussels-as-emergency-services-report-calmer-new-years-eve/": {
-     "title": "Police arrest 45 in Brussels as emergency services report 'calmer' New Year's Eve",
-     "lead": ""
-    }
-   },
-   "message_id": 49,
-   "auto_at": "2027-01-01T21:00:00+01:00",
-   "reviewed": true,
-   "image": "resumen-2027-01-01-revisado",
-   "creation_id": "18203479111401219"
-  }
- },
+ "pending": {},
  "titles": {},
  "published": [
   "cola-passagem-de-ano-stib",
@@ -73,7 +22,8 @@
   "cola-correcao-de-lijn",
   "resumen-2026-12-29",
   "resumen-2026-12-30",
-  "resumen-2026-12-31"
+  "resumen-2026-12-31",
+  "resumen-2027-01-01"
  ],
  "queue_done": [
   "cola-passagem-de-ano-stib",
